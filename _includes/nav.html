@@ -1,0 +1,25 @@
+{%- if page.lang == "en" -%}{%- assign home = '/en/' | relative_url -%}{%- else -%}{%- assign home = '/' | relative_url -%}{%- endif -%}
+<header class="topbar" data-topbar>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu"
+          data-open-label="{{ t.nav.open }}" data-close-label="{{ t.nav.close }}" aria-label="{{ t.nav.open }}">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="menu" id="menu" aria-label="Hauptmenü">
+    <ul class="menu__list">
+      {%- assign sections = "events,residents,manifesto,bar,booking" | split: "," -%}
+      {%- for s in sections %}
+      <li><a class="menu__link" href="{{ home }}#{{ s }}" data-section="{{ s }}"><span class="menu__num">0{{ forloop.index }}</span>{{ t.nav[s] }}</a></li>
+      {%- endfor %}
+    </ul>
+    <div class="menu__foot">
+      <a class="lang-switch" href="{{ t.other_lang_url | relative_url }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}" data-lang-switch>
+        <span class="lang-switch__item{% if t.code == 'de' %} is-current{% endif %}">DE</span>
+        <span class="lang-switch__sep">/</span>
+        <span class="lang-switch__item{% if t.code == 'en' %} is-current{% endif %}">EN</span>
+        <span class="sr-only">{{ t.switch_label }}</span>
+      </a>
+      {% include social.html links=site.social class="social--menu" %}
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,16 @@
+{%- assign t = site.data.lang[page.lang] | default: site.data.lang.de -%}
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <img class="footer__logo" src="{{ '/assets/img/logo.png' | relative_url }}" alt="" width="124" height="126" loading="lazy">
+    <p class="footer__name name-font">Cocktail Kollektiv Berlin</p>
+    <p class="footer__claim">{{ t.footer.claim }}</p>
+    {% include social.html links=site.social class="social--footer" %}
+    <p class="footer__legal">
+      <a href="{{ '/impressum/' | relative_url }}">{{ t.footer.impressum }}</a>
+      <span aria-hidden="true">·</span>
+      <a href="{{ '/datenschutz/' | relative_url }}">{{ t.footer.privacy }}</a>
+      <span aria-hidden="true">·</span>
+      <span>© {{ site.time | date: "%Y" }}</span>
+    </p>
+  </div>
+</footer>

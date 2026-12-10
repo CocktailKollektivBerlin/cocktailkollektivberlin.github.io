@@ -1,0 +1,62 @@
+# ============================================================
+#  COCKTAIL KOLLEKTIV BERLIN – main settings
+#  After changing this file the site rebuilds automatically (~1 min).
+# ============================================================
+
+title: Cocktail Kollektiv Berlin
+description: >-
+  Berliner DJ-Kollektiv mit Liebe zu Craft Cocktails. Save Free Raves –
+  Free Open Airs für eine nicht-kommerzielle elektronische Musikkultur.
+description_en: >-
+  Berlin DJ collective with a love for craft cocktails. Save Free Raves –
+  free open airs for a non-commercial electronic music culture.
+
+# Web address (change when the custom .de domain exists)
+url: "https://cocktailkollektivberlin.github.io"
+baseurl: ""
+
+# Contact address used by all "Book us" / mail buttons
+email: cocktailkollektivberlin@gmail.com
+
+# Social media of the collective.
+# Leave a line empty ("") to hide that icon.
+social:
+  instagram: https://www.instagram.com/cocktailkollektivberlin/
+  luma: https://luma.com/user/cocktailkberlin
+  signal: https://signal.group/#CjQKIG-ZeaCz7Rfb2BMZ8yTYqMRfpYS34iMZDYe-n_rEZBveEhD-5rhAAz1tZUz7i3pA3dHj
+  whatsapp: https://chat.whatsapp.com/FfiDKaiKjTH0sO4R5ZZq8P
+  email: cocktailkollektivberlin@gmail.com   # mail icon (keep the same as "email:" at the top)
+  soundcloud: ""
+  mixcloud: ""
+  residentadvisor: ""
+  telegram: ""
+  youtube: ""
+
+# Madelyn font for the name. The file you have is a TRIAL font, which may
+# not be used on a public website. Set to true only once you own a licence
+# AND have put Madelyn.woff2 into assets/fonts/ (see README).
+madelyn_licensed: false
+
+# ---------- technical settings (normally no need to touch) ----------
+timezone: Europe/Berlin
+lang: de
+markdown: kramdown
+permalink: pretty
+future: true   # needed so upcoming events are shown
+
+collections:
+  events:
+    output: false
+  texts:
+    output: false
+
+exclude:
+  - Images/
+  - videos/
+  - tools/
+  - vendor/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - _site/
+  - assets/fonts/Madelyn.ttf   # trial font: local preview only, never published

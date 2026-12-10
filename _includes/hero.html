@@ -1,0 +1,15 @@
+<section class="hero" id="home" data-section>
+  <div class="hero__bg" style="background-image:url('{{ '/assets/img/hero.jpg' | relative_url }}')" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <img class="hero__logo" src="{{ '/assets/img/logo.png' | relative_url }}" alt="Logo: Cocktailglas mit roter Kirsche" width="310" height="315">
+    <p class="kicker hero__kicker">{{ t.hero.kicker }}</p>
+    <h1 class="hero__name name-font">Cocktail Kollektiv <span>Berlin</span></h1>
+    <p class="hero__tagline">{{ t.hero.tagline }}</p>
+    <a class="next-pill" href="#events" data-next-pill>
+      <span class="next-pill__dot" aria-hidden="true"></span>
+      <span class="next-pill__label">{{ t.hero.next }}</span>
+      <span class="next-pill__value" data-next-value data-tba-text="{{ t.hero.tba }}">{{ t.hero.tba }}</span>
+    </a>
+  </div>
+  <a class="hero__scroll" href="#events" aria-label="{{ t.hero.scroll }}"><span></span></a>
+</section>

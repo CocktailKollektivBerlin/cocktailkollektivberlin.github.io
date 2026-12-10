@@ -1,0 +1,33 @@
+<section class="section residents" id="residents" data-section>
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">{{ t.residents.kicker }}</p>
+      <h2 class="section__title">{{ t.residents.title }}</h2>
+    </header>
+  </div>
+
+  <div class="slider slider--residents" data-carousel>
+    <ul class="slider__track" data-track>
+      {%- for dj in site.data.residents %}
+      {%- if page.lang == "en" and dj.bio_en -%}{%- assign bio = dj.bio_en -%}{%- else -%}{%- assign bio = dj.bio -%}{%- endif %}
+      <li class="dj" data-slide>
+        <figure class="dj__photo">
+          <img class="photo" src="{{ '/assets/img/residents/' | append: dj.photo | relative_url }}" alt="{{ dj.name }}"
+               loading="lazy" width="960" height="1200"{% if dj.focus %} style="object-position: {{ dj.focus }}"{% endif %}>
+          <figcaption class="dj__name">{{ dj.name }}</figcaption>
+        </figure>
+        <div class="dj__info">
+          {%- if dj.genres %}<ul class="chips chips--small">{% for g in dj.genres %}<li>{{ g }}</li>{% endfor %}</ul>{% endif %}
+          {%- if bio %}<p class="dj__bio">{{ bio }}</p>{% endif %}
+          {%- if dj.links %}{% include social.html links=dj.links who=dj.name %}{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="slider__controls">
+      <button class="slider__btn" type="button" data-prev aria-label="{{ t.bar.prev }}">{% include icon.html name="prev" %}</button>
+      <span class="slider__count" data-count aria-live="polite"></span>
+      <button class="slider__btn" type="button" data-next aria-label="{{ t.bar.next }}">{% include icon.html name="next" %}</button>
+    </div>
+  </div>
+</section>

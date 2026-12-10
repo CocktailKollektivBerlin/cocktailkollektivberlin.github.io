@@ -1,0 +1,18 @@
+{%- comment -%}
+  Row of social icons. Usage: {% include social.html links=some.links %}
+  Empty links are skipped. Known names: instagram, soundcloud, mixcloud,
+  residentadvisor, luma, signal, whatsapp, bandcamp, spotify, youtube, telegram, facebook, tiktok, website, email
+{%- endcomment -%}
+{%- assign labels = "instagram:Instagram,soundcloud:SoundCloud,mixcloud:Mixcloud,residentadvisor:Resident Advisor,bandcamp:Bandcamp,spotify:Spotify,youtube:YouTube,telegram:Telegram,whatsapp:WhatsApp,signal:Signal,luma:Luma,facebook:Facebook,tiktok:TikTok,website:Website,email:E-Mail" | split: "," -%}
+<ul class="social {{ include.class }}">
+  {%- for link in include.links -%}
+    {%- assign name = link[0] -%}
+    {%- assign url = link[1] -%}
+    {%- if url and url != "" -%}
+      {%- assign label = name -%}
+      {%- for l in labels -%}{%- assign pair = l | split: ":" -%}{%- if pair[0] == name -%}{%- assign label = pair[1] -%}{%- endif -%}{%- endfor -%}
+      {%- if name == "email" -%}{%- assign url = "mailto:" | append: url -%}{%- endif %}
+  <li><a class="social__link" href="{{ url }}" {% unless name == "email" %}target="_blank" rel="noopener"{% endunless %} aria-label="{{ include.who }}{% if include.who %} – {% endif %}{{ label }}" title="{{ label }}">{% include icon.html name=name %}</a></li>
+    {%- endif -%}
+  {%- endfor %}
+</ul>

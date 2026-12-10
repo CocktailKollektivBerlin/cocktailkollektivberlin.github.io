@@ -1,0 +1,17 @@
+# Built site and local preview tools
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+_config.local.yml
+
+# Original full-size photos stay on your computer only (web versions are in assets/img/)
+Images/
+videos/
+
+# Madelyn is a TRIAL font: it must not be published. Remove this line only once you own a licence.
+assets/fonts/Madelyn*
+
+# Local editor / assistant settings
+.claude/

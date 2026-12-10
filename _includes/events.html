@@ -1,0 +1,78 @@
+{%- assign events = site.events | sort: "date" -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign upcoming_count = 0 -%}{%- assign past_count = 0 -%}
+{%- for e in events -%}{%- assign d = e.date | date: "%Y-%m-%d" -%}{%- if d >= today -%}{%- assign upcoming_count = upcoming_count | plus: 1 -%}{%- else -%}{%- assign past_count = past_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+
+<section class="section events" id="events" data-section>
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">{{ t.events.kicker }}</p>
+      <h2 class="section__title">{{ t.events.title }}</h2>
+    </header>
+
+    <div class="events__list" data-upcoming>
+      {%- for e in events -%}
+      {%- assign d = e.date | date: "%Y-%m-%d" -%}
+      {%- assign m = e.date | date: "%-m" | minus: 1 -%}
+      {%- assign wd = e.date | date: "%w" | plus: 0 -%}
+      {%- if page.lang == "en" and e.info_en -%}{%- assign info = e.info_en -%}{%- else -%}{%- assign info = e.info -%}{%- endif -%}
+      {%- assign is_next = false -%}{%- if d >= today and next_done != true -%}{%- assign is_next = true -%}{%- assign next_done = true -%}{%- endif %}
+      <article class="event reveal{% if is_next %} is-next{% endif %}" data-event data-date="{{ d }}"
+               data-label="{{ e.date | date: '%d' }}. {{ t.events.months[m] }} · {{ e.title | escape }}"{% if d < today %} hidden{% endif %}>
+        <div class="event__date">
+          <span class="event__day">{{ e.date | date: "%d" }}</span>
+          <span class="event__month">{{ t.events.months[m] }}</span>
+          <span class="event__year">{{ e.date | date: "%Y" }}</span>
+        </div>
+        <div class="event__body">
+          <p class="event__meta">{{ t.events.weekdays[wd] }}{% if e.time and e.time != "" %} · {{ e.time }}{% endif %}</p>
+          <h3 class="event__title">{{ e.title }}</h3>
+          {%- if e.location and e.location != "" %}
+          <p class="event__loc">
+            {%- if e.maps and e.maps != "" -%}<a href="{{ e.maps }}" target="_blank" rel="noopener">{{ e.location }} <small>↗ {{ t.events.directions }}</small></a>
+            {%- else -%}{{ e.location }}{%- endif -%}
+          </p>
+          {%- endif %}
+          {%- if e.lineup and e.lineup.size > 0 %}
+          <p class="event__label">{{ t.events.lineup }}</p>
+          <ul class="chips">{% for a in e.lineup %}<li>{{ a }}</li>{% endfor %}</ul>
+          {%- endif %}
+          {%- if info and info != "" %}<p class="event__info">{{ info }}</p>{% endif %}
+          {%- if e.link and e.link != "" %}
+          <a class="btn btn--ghost" href="{{ e.link }}" target="_blank" rel="noopener">{{ t.events.more }} {% include icon.html name="arrow" %}</a>
+          {%- endif %}
+        </div>
+        {%- if e.flyer and e.flyer != "" %}
+        <img class="event__flyer photo" src="{{ '/assets/img/events/' | append: e.flyer | relative_url }}" alt="Flyer: {{ e.title | escape }}" loading="lazy">
+        {%- endif %}
+      </article>
+      {%- endfor %}
+
+      <article class="event event--tba reveal" data-tba{% if upcoming_count > 0 %} hidden{% endif %}>
+        <div class="event__date event__date--tba"><span class="event__day">{{ t.events.tba_big }}</span></div>
+        <div class="event__body">
+          <p class="event__meta">{{ t.events.tba_title }}</p>
+          <p class="event__info">{{ t.events.tba_text }}</p>
+          {%- if site.social.instagram != "" %}
+          <a class="btn btn--red" href="{{ site.social.instagram }}" target="_blank" rel="noopener">{% include icon.html name="instagram" %} Instagram</a>
+          {%- endif %}
+        </div>
+      </article>
+    </div>
+
+    <div class="archive reveal" data-archive{% if past_count == 0 %} hidden{% endif %}>
+      <h3 class="archive__title">{{ t.events.archive }}</h3>
+      <ol class="archive__list">
+        {%- assign past = events | reverse -%}
+        {%- for e in past -%}
+        {%- assign d = e.date | date: "%Y-%m-%d" %}
+        <li class="archive__item" data-archive-item data-date="{{ d }}"{% if d >= today %} hidden{% endif %}>
+          <span class="archive__date">{{ e.date | date: "%d.%m.%Y" }}</span>
+          <span class="archive__name">{% if e.link and e.link != "" %}<a href="{{ e.link }}" target="_blank" rel="noopener">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</span>
+          {%- if e.location and e.location != "" %}<span class="archive__loc">{{ e.location }}</span>{% endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,192 @@
+/* Cocktail Kollektiv Berlin – small interactions. No libraries, no tracking. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  root.classList.add("js");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.querySelector(".burger");
+  function setMenu(open) {
+    root.classList.toggle("menu-open", open);
+    if (!burger) return;
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? burger.dataset.closeLabel : burger.dataset.openLabel);
+  }
+  if (burger) {
+    burger.addEventListener("click", function () { setMenu(!root.classList.contains("menu-open")); });
+    document.querySelectorAll(".menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  }
+
+  /* ---------- Top bar background after scrolling ---------- */
+  var topbar = document.querySelector("[data-topbar]");
+  function onScroll() { if (topbar) topbar.classList.toggle("is-scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Language switch keeps the current #section ---------- */
+  var langSwitch = document.querySelector("[data-lang-switch]");
+  if (langSwitch) {
+    langSwitch.addEventListener("click", function () {
+      if (location.hash) langSwitch.href = langSwitch.href.split("#")[0] + location.hash;
+    });
+  }
+
+  /* ---------- Current section → menu highlight + #hash in the URL ---------- */
+  var sections = document.querySelectorAll("[data-section]");
+  var links = document.querySelectorAll(".menu__link[data-section]");
+  if ("IntersectionObserver" in window && sections.length) {
+    var userScrolled = false;
+    window.addEventListener("scroll", function () { userScrolled = true; }, { passive: true, once: true });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var id = entry.target.id;
+        links.forEach(function (l) { l.classList.toggle("is-current", l.dataset.section === id); });
+        if (userScrolled && location.hash !== "#" + id) {
+          history.replaceState(null, "", id === "home" ? location.pathname : "#" + id);
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ---------- Events: past dates go to the archive, otherwise "TBA" ---------- */
+  var d = new Date();
+  var today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  var upcoming = [];
+  document.querySelectorAll("[data-event]").forEach(function (ev) {
+    var future = ev.dataset.date >= today;
+    ev.hidden = !future;
+    ev.classList.remove("is-next");
+    if (future) upcoming.push(ev);
+  });
+  if (upcoming.length) upcoming[0].classList.add("is-next");
+  var pastCount = 0;
+  document.querySelectorAll("[data-archive-item]").forEach(function (item) {
+    item.hidden = item.dataset.date >= today;
+    if (!item.hidden) pastCount++;
+  });
+  var tba = document.querySelector("[data-tba]");
+  if (tba) tba.hidden = upcoming.length > 0;
+  var archive = document.querySelector("[data-archive]");
+  if (archive) archive.hidden = pastCount === 0;
+  var nextValue = document.querySelector("[data-next-value]");
+  if (nextValue) nextValue.textContent = upcoming.length ? upcoming[0].dataset.label : nextValue.dataset.tbaText;
+
+  /* ---------- Sliders: buttons, counter, active slide fades into colour ---------- */
+  document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
+    var track = carousel.querySelector("[data-track]");
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll("[data-slide]"));
+    var count = carousel.querySelector("[data-count]");
+    var current = 0;
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function setActive(i) {
+      current = i;
+      slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
+      if (count) count.textContent = pad(i + 1) + " / " + pad(slides.length);
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var slide = slides[i];
+      var left = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+      if (window.matchMedia("(min-width: 64rem)").matches) left = slide.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft);
+      track.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
+    }
+    var prev = carousel.querySelector("[data-prev]");
+    var next = carousel.querySelector("[data-next]");
+    if (prev) prev.addEventListener("click", function () { go(current - 1); });
+    if (next) next.addEventListener("click", function () { go(current + 1); });
+
+    // which slide is closest to the focus point of the track?
+    var ticking = false;
+    function measure() {
+      ticking = false;
+      var rect = track.getBoundingClientRect();
+      var desktop = window.matchMedia("(min-width: 64rem)").matches;
+      var focusX = desktop ? rect.left + parseFloat(getComputedStyle(track).paddingLeft) + 1 : rect.left + rect.width / 2;
+      var best = 0, bestDist = Infinity;
+      slides.forEach(function (s, k) {
+        var r = s.getBoundingClientRect();
+        var x = desktop ? r.left : r.left + r.width / 2;
+        var dist = Math.abs(x - focusX);
+        if (dist < bestDist) { bestDist = dist; best = k; }
+      });
+      // at the very end of the track, the last slide counts as active
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4 && desktop) best = slides.length - 1;
+      if (best !== current || !slides[best].classList.contains("is-active")) setActive(best);
+    }
+    track.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
+    window.addEventListener("resize", measure);
+    setActive(0);
+    measure();
+  });
+
+
+  /* ---------- Manifesto video ----------
+     Downloads nothing until the page has finished loading AND the visitor is
+     close to the video. Then it plays silent in greyscale; a tap turns on
+     sound + colour (tap again to mute). Pauses when scrolled out of view. */
+  document.querySelectorAll("[data-video]").forEach(function (box) {
+    var video = box.querySelector("video");
+    var btn = box.querySelector("[data-video-toggle]");
+    var label = box.querySelector("[data-video-label]");
+    var loaded = false, visible = false;
+
+    function load() {
+      if (loaded) return;
+      loaded = true;
+      if (video.dataset.poster) video.poster = video.dataset.poster;
+      video.src = video.dataset.src;
+      video.muted = true;
+      video.preload = "auto";
+    }
+    function play() {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {}); /* autoplay blocked → poster stays, tap starts it */
+    }
+    function setLive(live) {
+      box.classList.toggle("is-live", live);
+      video.muted = !live;
+      btn.setAttribute("aria-pressed", live ? "true" : "false");
+      label.textContent = live ? btn.dataset.off : btn.dataset.on;
+    }
+    function toggle() {
+      load();
+      var live = !box.classList.contains("is-live");
+      setLive(live);
+      if (live || video.paused) play();
+    }
+    btn.addEventListener("click", toggle);
+    video.addEventListener("click", toggle);
+
+    function watch() {
+      if (!("IntersectionObserver" in window)) { load(); return; }
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) load(); });
+      }, { rootMargin: "800px 0px" }).observe(box);
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (!loaded) return;
+          if (visible && (!reduceMotion || box.classList.contains("is-live"))) play();
+          if (!visible) video.pause();
+        });
+      }, { threshold: 0.35 }).observe(box);
+      video.addEventListener("canplay", function () { if (visible && !reduceMotion) play(); }, { once: true });
+    }
+    if (document.readyState === "complete") watch();
+    else window.addEventListener("load", watch);
+  });
+  /* ---------- Reveal elements when they scroll into view ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  }
+})();

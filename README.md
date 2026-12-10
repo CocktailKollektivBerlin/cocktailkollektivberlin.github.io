@@ -1,0 +1,153 @@
+# Cocktail Kollektiv Berlin – Website
+
+One-page website, German (default) at `/` and English at `/en/`.
+Built automatically by GitHub from simple text files – **you only ever edit text files**, never the design.
+
+---
+
+## Where is what?
+
+| You want to change …                    | Edit this file                          |
+|-----------------------------------------|-----------------------------------------|
+| an event (add, change, remove)          | `_events/` – one file per event         |
+| resident DJs                            | `_data/residents.yml`                   |
+| cocktail photos in the bar carousel     | `_data/cocktails.yml` + `assets/img/bar/` |
+| manifesto text                          | `_texts/manifest-de.md`, `_texts/manifest-en.md` |
+| menu, headings, buttons, small texts    | `_data/lang/de.yml`, `_data/lang/en.yml` |
+| e-mail address, social media & group links (Instagram, Luma, Signal, WhatsApp) | `_config.yml` |
+| manifesto video                         | `assets/video/` + top of `_texts/manifest-*.md` |
+| Impressum / Datenschutz                 | `impressum.md`, `datenschutz.md`        |
+
+Everything else (`_includes/`, `_layouts/`, `assets/css`, `assets/js`) is the design – no need to touch it.
+
+**Bilingual rule:** every text is written in German; add the same field with `_en` for English
+(e.g. `bio:` and `bio_en:`). If the `_en` version is missing, German is shown.
+
+---
+
+## How to edit (in the browser, no software needed)
+
+1. Open the repository on github.com and click the file.
+2. Click the **pencil icon** (Edit).
+3. Change the text, then click **Commit changes**.
+4. After about 1–2 minutes the website is updated (progress: tab **Actions**).
+
+Uploading images: open the folder (e.g. `assets/img/bar`), **Add file → Upload files**.
+
+> Indentation matters in `.yml` files: keep the spaces exactly like the examples above/below.
+> If the website stops updating, the **Actions** tab shows a red ✗ with the line that has the problem.
+
+---
+
+## Add an event
+
+1. Open `_events/0000-vorlage-template.md`, copy its content.
+2. **Add file → Create new file** in `_events/`, name it e.g. `2027-05-01-save-free-rave.md`.
+3. Paste, fill in, and **delete the line `published: false`**.
+
+- Upcoming events appear under *Termine*, the next one is highlighted in red and shown at the top of the page.
+- After the date has passed it moves to the **archive** automatically.
+- If there is no upcoming event, the page shows **"TBA"**.
+- Flyer (optional): upload to `assets/img/events/` and write the file name into `flyer:`.
+
+## Add or change a resident DJ
+
+Edit `_data/residents.yml` – copy one block (from `- name:` down to its links) and change it.
+Photo: upload to `assets/img/residents/`. Portrait photos (4:5) look best; if a face is cut off,
+add e.g. `focus: "50% 20%"` (left-right, top-bottom).
+
+Social links: `instagram`, `soundcloud`, `mixcloud`, `residentadvisor`, `bandcamp`, `spotify`,
+`youtube`, `telegram`, `facebook`, `tiktok`, `website`, `email`. Empty or missing = no icon.
+The placeholders `"#"` still need to be replaced with real links.
+
+## Bar photos
+
+Upload the photo to `assets/img/bar/`, then add two lines to `_data/cocktails.yml`:
+
+```yaml
+- photo: my-new-drink.jpg
+  name: Name of the drink
+```
+
+## Manifesto video
+
+The video at the end of the manifesto is set in the top lines of `_texts/manifest-de.md`
+and `_texts/manifest-en.md` (`video:`, `video_poster:`, `video_caption:`). Leave `video:` empty to hide it.
+
+It plays silent and in black & white; a tap turns on sound and colour. It is only downloaded
+once the visitor scrolls close to it, so the rest of the page stays fast.
+
+To swap the video, keep it **small**: an original phone video can be 150 MB, the website version
+should be under ~10 MB (GitHub refuses files over 100 MB). Shrink it with e.g. HandBrake (free,
+preset "Fast 720p30", then lower the quality slider) or ask whoever maintains the site.
+Replace `assets/video/manifest.mp4` and the still image `assets/img/manifest-video.jpg`
+(shown before the video starts).
+
+## Photo sizes
+
+Phone photos are often 4–5 MB – too big for a website. Before uploading, shrink them to
+about **1600 px** on the longest side, e.g. with <https://squoosh.app> (free, runs in the browser,
+choose "MozJPEG", quality ~75). Use lowercase file names without spaces.
+
+All photos are shown in **black & white** automatically and fade into colour when they are in focus.
+Upload them in colour.
+
+---
+
+## Fonts
+
+| Use                         | Font                         |
+|-----------------------------|------------------------------|
+| Name "Cocktail Kollektiv Berlin" | Madelyn → currently **Caveat** (see below) |
+| Headings                    | Cormorant Garamond Italic    |
+| Handwritten subtitles       | Caveat                       |
+| Body text                   | Jost                         |
+| Dates, times, labels        | Space Mono                   |
+
+All fonts are stored in `assets/fonts/` (no Google servers → GDPR friendly). All except Madelyn are free (SIL Open Font License).
+
+### Madelyn (important)
+
+The Madelyn file we have is a **Fontfabric trial version**. Its licence forbids use on public websites
+and it shows "TRIAL FONT" in place of some letters. Therefore the public site uses **Caveat** for the name.
+To switch to Madelyn:
+
+1. Buy a licence (desktop + web) from Fontfabric, or get written permission from them (contact@fontfabric.com).
+2. Upload the licensed `Madelyn.woff2` to `assets/fonts/`.
+3. In `.gitignore` delete the line `assets/fonts/Madelyn*` (only if you work with git locally).
+4. In `_config.yml` set `madelyn_licensed: true`.
+
+---
+
+## Publishing for the first time (one-time setup)
+
+1. On GitHub create a repository named **`cocktailkollektivberlin.github.io`** (public).
+2. Upload all files of this folder **except** `Images/`, `vendor/`, `_site/`, `_config.local.yml`
+   and `assets/fonts/Madelyn.ttf` (git does this automatically via `.gitignore`).
+3. Repository **Settings → Pages → Build and deployment → Source: "GitHub Actions"**.
+4. Wait for the green ✓ in the **Actions** tab → site is live at <https://cocktailkollektivberlin.github.io>.
+
+The site also rebuilds itself once a day (so past events move to the archive even without edits –
+the page also does this by itself in the visitor's browser).
+
+### Custom domain later (.de)
+
+1. Buy the domain, then in **Settings → Pages → Custom domain** enter it and follow GitHub's DNS instructions.
+2. In `_config.yml` change `url:` to the new address and the e-mail address if needed.
+3. Update the e-mail in the Impressum / Datenschutz (they use `email:` from `_config.yml` automatically).
+
+---
+
+## Local preview (optional, for the technically curious)
+
+Requires Ruby (installed at `C:\Ruby33-x64`). In this folder:
+
+```powershell
+$env:Path = "C:\Ruby33-x64\bin;" + $env:Path
+bundle exec jekyll serve --config _config.yml,_config.local.yml
+```
+
+Then open <http://localhost:4000>. `_config.local.yml` shows the Madelyn trial font – locally only.
+
+The original full-size photos live in `Images/` (not published). `tools/prepare-images.ps1` was used
+once to create the web versions, logo and favicons from them.

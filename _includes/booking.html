@@ -1,0 +1,29 @@
+<section class="section booking" id="booking" data-section>
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">{{ t.booking.kicker }}</p>
+      <h2 class="section__title">{{ t.booking.title }}</h2>
+      <p class="section__intro">{{ t.booking.intro }}</p>
+    </header>
+
+    <ul class="offers">
+      {%- for o in t.booking.options %}
+      {%- assign subject = t.booking.mail_subject | append: " " | append: o.title -%}
+      {%- assign body = t.booking.mail_body | replace: "{option}", o.title -%}
+      <li class="offer reveal{% if forloop.first %} offer--main{% endif %}">
+        {%- if forloop.first %}<p class="offer__badge">{{ t.booking.recommended }}</p>{% endif %}
+        <h3 class="offer__title">{{ o.title }}</h3>
+        <p class="offer__text">{{ o.text }}</p>
+        <a class="btn {% if forloop.first %}btn--red{% else %}btn--ghost{% endif %}"
+           href="mailto:{{ site.email }}?subject={{ subject | url_encode | replace: '+', '%20' }}&amp;body={{ body | url_encode | replace: '+', '%20' }}">
+          {% include icon.html name="email" %} {{ t.booking.button }}
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+
+    {%- if site.social.instagram != "" %}
+    <p class="booking__alt reveal"><a href="{{ site.social.instagram }}" target="_blank" rel="noopener">{% include icon.html name="instagram" %} {{ t.booking.instagram }}</a></p>
+    {%- endif %}
+  </div>
+</section>

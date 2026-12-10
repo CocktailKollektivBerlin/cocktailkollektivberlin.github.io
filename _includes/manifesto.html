@@ -1,0 +1,41 @@
+{%- assign m = site.texts | where: "lang", page.lang | first -%}
+{%- assign parts = m.content | split: "<h2" -%}
+<section class="section manifesto" id="manifesto" data-section>
+  <div class="manifesto__bg" style="background-image:url('{{ '/assets/img/manifesto.jpg' | relative_url }}')" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">{{ t.manifesto.title }}</p>
+      <h2 class="section__title manifesto__question">{{ m.kicker }}</h2>
+    </header>
+    <p class="manifesto__statement reveal">{{ m.statement }}</p>
+
+    <ol class="manifesto__list">
+      {%- for part in parts offset: 1 %}
+      <li class="demand reveal">
+        <span class="demand__num" aria-hidden="true">0{{ forloop.index }}</span>
+        <div class="demand__text"><h3{{ part | replace: "<h3", "<h4" | replace: "</h3>", "</h4>" | replace: "</h2>", "</h3>" }}</div>
+      </li>
+      {%- endfor %}
+    </ol>
+
+    {%- if m.video and m.video != "" %}
+    {%- comment -%} Loads only when scrolled near (see main.js). Plays silent in greyscale; tap = sound + colour. {%- endcomment %}
+    <figure class="mvideo reveal" data-video>
+      <div class="mvideo__frame">
+        <video class="mvideo__el" muted loop playsinline preload="none"
+               data-src="{{ m.video | relative_url }}"{% if m.video_poster %} data-poster="{{ m.video_poster | relative_url }}"{% endif %}
+               aria-label="{{ t.manifesto.video_label }}"></video>
+      </div>
+      <div class="mvideo__bar">
+        <button class="mvideo__btn" type="button" aria-pressed="false" data-video-toggle
+                data-on="{{ t.manifesto.sound_on }}" data-off="{{ t.manifesto.sound_off }}">
+          <span class="mvideo__icon mvideo__icon--off">{% include icon.html name="sound-off" %}</span>
+          <span class="mvideo__icon mvideo__icon--on">{% include icon.html name="sound-on" %}</span>
+          <span class="mvideo__label" data-video-label>{{ t.manifesto.sound_on }}</span>
+        </button>
+        {%- if m.video_caption %}<p class="mvideo__caption">{{ m.video_caption }}</p>{% endif %}
+      </div>
+    </figure>
+    {%- endif %}
+  </div>
+</section>

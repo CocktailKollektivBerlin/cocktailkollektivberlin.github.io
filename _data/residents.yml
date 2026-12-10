@@ -1,0 +1,57 @@
+# ============================================================
+#  RESIDENT DJs – one block per DJ, shown in this order.
+#
+#  name:     DJ name
+#  photo:    file in assets/img/residents/ (portrait photo works best)
+#  focus:    optional – which part of the photo to keep when cropped,
+#            e.g. "50% 30%" (left-right, top-bottom). Default: center.
+#  genres:   list of genres (same in both languages)
+#  bio:      1–2 short sentences in German
+#  bio_en:   the same in English
+#  links:    leave a line empty ("") or delete it to hide that icon
+# ============================================================
+
+- name: Kent Christopher
+  photo: kent-christopher.jpg
+  genres: [Genre 1, Genre 2]
+  bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
+  bio_en: Short bio to follow – one or two sentences about sound and style.
+  links:
+    instagram: "#"
+    soundcloud: "#"
+
+- name: Professor Grey
+  photo: professor-grey.jpg
+  genres: [Genre 1, Genre 2]
+  bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
+  bio_en: Short bio to follow – one or two sentences about sound and style.
+  links:
+    instagram: "#"
+    soundcloud: "#"
+
+- name: Tumblernaut
+  photo: tumblernaut.jpg
+  genres: [Genre 1, Genre 2]
+  bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
+  bio_en: Short bio to follow – one or two sentences about sound and style.
+  links:
+    instagram: "#"
+    soundcloud: "#"
+
+- name: Wolf Ramsen
+  photo: wolf-ramsen.jpg
+  genres: [Genre 1, Genre 2]
+  bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
+  bio_en: Short bio to follow – one or two sentences about sound and style.
+  links:
+    instagram: "#"
+    soundcloud: "#"
+
+- name: Xemov
+  photo: xemov.jpg
+  genres: [Genre 1, Genre 2]
+  bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
+  bio_en: Short bio to follow – one or two sentences about sound and style.
+  links:
+    instagram: "#"
+    soundcloud: "#"

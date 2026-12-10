@@ -1,0 +1,51 @@
+# ============================================================
+#  BAR – photos in the cocktail carousel, shown in this order.
+#
+#  photo:    file in assets/img/bar/
+#  name:     name in German (cocktail names usually stay the same)
+#  name_en:  optional English name (if different)
+#  focus:    optional – which part of the photo to keep, e.g. "50% 30%"
+# ============================================================
+
+- photo: espresso-martini-variation-2023-09-08.jpg
+  name: Espresso Martini Variation
+
+- photo: clover-club-2023-05-20.jpg
+  name: Clover Club
+
+- photo: porn-star-martini-2023-09-22.jpg
+  name: Porn Star Martini
+
+- photo: tiki-max-2023-06-16.jpg
+  name: Tiki Max
+
+- photo: color-changing-creation-in-an-ice-ball-inspired-by-the-aviary-2023-03-25.jpg
+  name: Farbwechselnde Kreation in der Eiskugel – inspiriert von The Aviary
+  name_en: Colour-changing creation in an ice ball – inspired by The Aviary
+
+- photo: frozen-strawberry-daiquiri-2024-03-22.jpg
+  name: Frozen Strawberry Daiquiri
+
+- photo: watermelon-spritz-2023-06-16.jpg
+  name: Watermelon Spritz
+
+- photo: sour-passion-fruit-spritz-2026-07-19.jpg
+  name: Sour Passion Fruit Spritz
+
+- photo: paloma-2024-09-26.jpg
+  name: Paloma
+
+- photo: gin-tonic-with-color-changing-gin-and-homemade-tonic-2023-08-11.jpg
+  name: Gin Tonic mit farbwechselndem Gin und hausgemachtem Tonic
+  name_en: Gin & Tonic with colour-changing gin and homemade tonic
+
+- photo: new-york-sour-with-strawberry-cheese-cake-2023-10-17.jpg
+  name: New York Sour mit Erdbeer-Käsekuchen
+  name_en: New York Sour with strawberry cheesecake
+
+- photo: savory-creation-2023-03-25.jpg
+  name: Herzhafte Kreation
+  name_en: Savoury creation
+
+- photo: sours-2023-06-11.jpg
+  name: Sours

@@ -1,0 +1,51 @@
+{%- assign t = site.data.lang[page.lang] | default: site.data.lang.de -%}
+{%- if page.lang == "en" -%}{%- assign desc = site.description_en -%}{%- else -%}{%- assign desc = site.description -%}{%- endif -%}
+<!doctype html>
+<html lang="{{ t.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ desc | strip }}">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if page.layout == "home" %}
+  <link rel="alternate" hreflang="de" href="{{ '/' | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {%- endif %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ desc | strip }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/img/hero.jpg' | absolute_url }}">
+  <meta property="og:locale" content="{% if page.lang == 'en' %}en_GB{% else %}de_DE{% endif %}">
+
+  <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/assets/icons/icon-192.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/icons/icon-180.png' | relative_url }}">
+
+  <link rel="preload" href="{{ '/assets/fonts/jost.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/cormorant-garamond-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {%- if site.madelyn_licensed %}
+  <style>
+    @font-face { font-family: "Madelyn"; src: url("{{ '/assets/fonts/Madelyn.woff2' | relative_url }}") format("woff2"), url("{{ '/assets/fonts/Madelyn.ttf' | relative_url }}") format("truetype"); font-display: swap; }
+    :root { --font-name: "Madelyn", "Caveat", cursive; }
+    {%- if site.madelyn_trial_preview %}
+    .name-font { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; } /* trial font hides "TRIAL" in ligatures */
+    {%- endif %}
+  </style>
+  {%- endif %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</head>
+<body class="page-{{ page.layout }}">
+  <a class="skip" href="#main">{% if page.lang == "en" %}Skip to content{% else %}Zum Inhalt springen{% endif %}</a>
+  {% include nav.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

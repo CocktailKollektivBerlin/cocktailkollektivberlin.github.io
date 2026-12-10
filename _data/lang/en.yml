@@ -1,0 +1,80 @@
+# ============================================================
+#  ENGLISH interface texts (menu, headings, buttons).
+#  The German version lives in de.yml – keep both in sync.
+# ============================================================
+
+code: en
+other_lang: de
+other_lang_url: /
+switch_label: Deutsch
+
+nav:
+  events: Events
+  residents: Residents
+  manifesto: Manifesto
+  bar: Bar
+  booking: Booking
+  open: Open menu
+  close: Close menu
+
+hero:
+  kicker: Save Free Raves
+  tagline: Electronic music · Free open airs · Craft cocktails
+  next: Next open air
+  tba: TBA – more soon
+  scroll: Scroll down
+
+events:
+  kicker: Outdoors. Free. Political.
+  title: Events
+  tba_title: Next free open air
+  tba_big: TBA
+  tba_text: We're already planning. Follow us on Instagram – you'll hear it there first.
+  lineup: Line-up
+  more: More info
+  directions: Directions
+  archive: Archive
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  weekdays: [Sun, Mon, Tue, Wed, Thu, Fri, Sat]
+
+residents:
+  kicker: The people behind the decks
+  title: Residents
+
+manifesto:
+  title: Manifesto
+  video_label: "Video: speech at Save Free Raves (in German)"
+  sound_on: Sound on
+  sound_off: Sound off
+
+bar:
+  kicker: Shaken, stirred & homemade
+  title: Bar
+  intro: Between two tracks, we mix – craft cocktails with fresh ingredients and love for detail.
+  prev: Previous photo
+  next: Next photo
+
+booking:
+  kicker: Your event, our sound, our drinks
+  title: Booking
+  intro: For clubs, venues, festivals and private parties – we bring DJs, cocktails or both.
+  recommended: The full package
+  button: Enquire
+  instagram: Or message us on Instagram
+  options:
+    - key: package
+      title: DJs + Cocktails
+      text: Resident DJs plus our own cocktail bar – one seamless night.
+    - key: djs
+      title: DJs
+      text: Electronic music from our residents, tailored to your event.
+    - key: cocktails
+      title: Cocktails
+      text: Craft cocktail bar with its own menu – from classic to experimental.
+  mail_subject: "Booking request:"
+  mail_body: "Hi Cocktail Kollektiv Berlin,\n\nwe're interested in: {option}\n\nDate:\nPlace / venue:\nNumber of guests:\nType of event:\n\nBest regards\n"
+
+footer:
+  claim: Non-commercial. Mixed with love in Berlin.
+  impressum: Imprint
+  privacy: Privacy

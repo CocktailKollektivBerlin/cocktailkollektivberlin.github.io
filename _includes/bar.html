@@ -1,0 +1,29 @@
+<section class="section bar" id="bar" data-section>
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">{{ t.bar.kicker }}</p>
+      <h2 class="section__title">{{ t.bar.title }}</h2>
+      <p class="section__intro">{{ t.bar.intro }}</p>
+    </header>
+  </div>
+
+  <div class="slider slider--bar" data-carousel>
+    <ul class="slider__track" data-track>
+      {%- for c in site.data.cocktails %}
+      {%- if page.lang == "en" and c.name_en -%}{%- assign name = c.name_en -%}{%- else -%}{%- assign name = c.name -%}{%- endif %}
+      <li class="drink" data-slide>
+        <figure>
+          <img class="photo" src="{{ '/assets/img/bar/' | append: c.photo | relative_url }}" alt="{{ name | escape }}"
+               loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
+          <figcaption class="drink__name">{{ name }}</figcaption>
+        </figure>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="slider__controls">
+      <button class="slider__btn" type="button" data-prev aria-label="{{ t.bar.prev }}">{% include icon.html name="prev" %}</button>
+      <span class="slider__count" data-count aria-live="polite"></span>
+      <button class="slider__btn" type="button" data-next aria-label="{{ t.bar.next }}">{% include icon.html name="next" %}</button>
+    </div>
+  </div>
+</section>
