@@ -135,19 +135,16 @@ the page also does this by itself in the visitor's browser).
 The site runs at <https://cocktailkollektivberlin.de> (registered at domainssaubillig.de).
 The address `cocktailkollektivberlin.github.io` forwards there automatically.
 
-DNS records at domainssaubillig.de that make this work (don't delete them):
+DNS records at domainssaubillig.de (Domainliste → Domain bearbeiten → **DNS-Einträge**, "A-Eintrag"):
 
-| Type  | Name  | Value |
-|-------|-------|-------|
-| A     | @     | 185.199.108.153 |
-| A     | @     | 185.199.109.153 |
-| A     | @     | 185.199.110.153 |
-| A     | @     | 185.199.111.153 |
-| AAAA  | @     | 2606:50c0:8000::153 |
-| AAAA  | @     | 2606:50c0:8001::153 |
-| AAAA  | @     | 2606:50c0:8002::153 |
-| AAAA  | @     | 2606:50c0:8003::153 |
-| CNAME | www   | cocktailkollektivberlin.github.io |
+| Field | Value |
+|-------|-------|
+| IPv4  | 185.199.108.153 |
+| IPv6  | 2606:50c0:8000::153 |
+
+"Eintrag auch für Subdomain www übernehmen" is on, so www.cocktailkollektivberlin.de points to GitHub too
+(GitHub forwards it to the address without www). Other GitHub addresses that also work, should one
+ever change: 185.199.109.153, 185.199.110.153, 185.199.111.153.
 
 The **MX** record (`mail1.domainssaubillig.de`) is for the e-mail address info@cocktailkollektivberlin.de –
 leave it as it is. On GitHub the domain is set under **Settings → Pages → Custom domain**.
