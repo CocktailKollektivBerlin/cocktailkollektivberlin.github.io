@@ -26,7 +26,7 @@ Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse lie
 
 Wenn Sie uns per E-Mail schreiben (z. B. mit einer Booking-Anfrage), verarbeiten wir die von Ihnen mitgeteilten Daten (z. B. Name, E-Mail-Adresse, Inhalt der Anfrage), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um die Anbahnung einer Veranstaltung geht, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, sobald sie für diesen Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.
 
-Unser E-Mail-Postfach wird von Google betrieben (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland).
+Unser E-Mail-Postfach wird von unserem Domain-Anbieter betrieben: fXmedia Inh. Marcus Baur (domainssaubillig.de), Rieslingweg 7, 73235 Weilheim an der Teck.
 
 ## 5. Links zu sozialen Netzwerken und Gruppen
 

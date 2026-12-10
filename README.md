@@ -130,11 +130,27 @@ To switch to Madelyn:
 The site also rebuilds itself once a day (so past events move to the archive even without edits –
 the page also does this by itself in the visitor's browser).
 
-### Custom domain later (.de)
+### Domain cocktailkollektivberlin.de
 
-1. Buy the domain, then in **Settings → Pages → Custom domain** enter it and follow GitHub's DNS instructions.
-2. In `_config.yml` change `url:` to the new address and the e-mail address if needed.
-3. Update the e-mail in the Impressum / Datenschutz (they use `email:` from `_config.yml` automatically).
+The site runs at <https://cocktailkollektivberlin.de> (registered at domainssaubillig.de).
+The address `cocktailkollektivberlin.github.io` forwards there automatically.
+
+DNS records at domainssaubillig.de that make this work (don't delete them):
+
+| Type  | Name  | Value |
+|-------|-------|-------|
+| A     | @     | 185.199.108.153 |
+| A     | @     | 185.199.109.153 |
+| A     | @     | 185.199.110.153 |
+| A     | @     | 185.199.111.153 |
+| AAAA  | @     | 2606:50c0:8000::153 |
+| AAAA  | @     | 2606:50c0:8001::153 |
+| AAAA  | @     | 2606:50c0:8002::153 |
+| AAAA  | @     | 2606:50c0:8003::153 |
+| CNAME | www   | cocktailkollektivberlin.github.io |
+
+The **MX** record (`mail1.domainssaubillig.de`) is for the e-mail address info@cocktailkollektivberlin.de –
+leave it as it is. On GitHub the domain is set under **Settings → Pages → Custom domain**.
 
 ---
 
