@@ -11,23 +11,35 @@
 #  links:    leave a line empty ("") or delete it to hide that icon
 # ============================================================
 
-- name: Professor Grey
-  photo: professor-grey.jpg
-  genres: [Genre 1, Genre 2]
+- name: Kent Christopher
+  photo: kent-christopher.jpg
+  genres: [Tech House, Melodic Techno]
   bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
   bio_en: Short bio to follow – one or two sentences about sound and style.
   links:
-    instagram: "#"
-    soundcloud: "#"
+    facebook: ""
+    instagram: https://www.instagram.com/kristofarian/
+    mixcloud: https://www.mixcloud.com/kentchristopher/
+    soundcloud: https://soundcloud.com/kentchristopher/
+    website: http://kentchristopher.com/
+
+- name: Professor Grey
+  photo: professor-grey.jpg
+  genres: [Peak Time Techno 128-140 bpm]
+  bio: Professor Grey lehrt die Techno-Jünger das Tanzen!
+  bio_en: Professor Grey is teaching the techno fans how to dance!
+  links:
+    instagram: https://www.instagram.com/dj.professor.grey/
+    audius: https://audius.co/professorgrey
 
 - name: Tumblernaut
   photo: tumblernaut.jpg
-  genres: [Genre 1, Genre 2]
+  genres: [Progressive House, Acid]
   bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
   bio_en: Short bio to follow – one or two sentences about sound and style.
   links:
-    instagram: "#"
-    soundcloud: "#"
+    instagram: https://www.instagram.com/tumblernaut/
+    audius: ""
 
 - name: Wolf Ramsen
   photo: wolf-ramsen.jpg
@@ -35,6 +47,6 @@
   bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
   bio_en: Short bio to follow – one or two sentences about sound and style.
   links:
-    instagram: "#"
-    soundcloud: "#"
+    instagram: https://www.instagram.com/wolf.ramsen/
+    soundcloud: https://soundcloud.com/wolf-ramsen
 

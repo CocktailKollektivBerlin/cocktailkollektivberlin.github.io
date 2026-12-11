@@ -1,9 +1,9 @@
 {%- comment -%}
   Row of social icons. Usage: {% include social.html links=some.links %}
   Empty links are skipped. Known names: instagram, soundcloud, mixcloud,
-  residentadvisor, luma, signal, whatsapp, bandcamp, spotify, youtube, telegram, facebook, tiktok, website, email
+  residentadvisor, audius, luma, signal, whatsapp, bandcamp, spotify, youtube, telegram, facebook, tiktok, website, email
 {%- endcomment -%}
-{%- assign labels = "instagram:Instagram,soundcloud:SoundCloud,mixcloud:Mixcloud,residentadvisor:Resident Advisor,bandcamp:Bandcamp,spotify:Spotify,youtube:YouTube,telegram:Telegram,whatsapp:WhatsApp,signal:Signal,luma:Luma,facebook:Facebook,tiktok:TikTok,website:Website,email:E-Mail" | split: "," -%}
+{%- assign labels = "instagram:Instagram,soundcloud:SoundCloud,mixcloud:Mixcloud,residentadvisor:Resident Advisor,bandcamp:Bandcamp,audius:Audius,spotify:Spotify,youtube:YouTube,telegram:Telegram,whatsapp:WhatsApp,signal:Signal,luma:Luma,facebook:Facebook,tiktok:TikTok,website:Website,email:E-Mail" | split: "," -%}
 <ul class="social {{ include.class }}">
   {%- for link in include.links -%}
     {%- assign name = link[0] -%}
