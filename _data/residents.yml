@@ -11,15 +11,6 @@
 #  links:    leave a line empty ("") or delete it to hide that icon
 # ============================================================
 
-- name: Kent Christopher
-  photo: kent-christopher.jpg
-  genres: [Genre 1, Genre 2]
-  bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
-  bio_en: Short bio to follow – one or two sentences about sound and style.
-  links:
-    instagram: "#"
-    soundcloud: "#"
-
 - name: Professor Grey
   photo: professor-grey.jpg
   genres: [Genre 1, Genre 2]
@@ -47,11 +38,3 @@
     instagram: "#"
     soundcloud: "#"
 
-- name: Xemov
-  photo: xemov.jpg
-  genres: [Genre 1, Genre 2]
-  bio: Kurze Bio folgt – ein bis zwei Sätze über Sound und Stil.
-  bio_en: Short bio to follow – one or two sentences about sound and style.
-  links:
-    instagram: "#"
-    soundcloud: "#"

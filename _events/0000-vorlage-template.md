@@ -17,7 +17,7 @@ location: Tempelhofer Feld  # optional
 maps: ""                    # optional: Google/OSM maps link
 flyer: ""                   # optional: file in assets/img/events/
 link: ""                    # optional: Instagram post, RA page …
-lineup: [Kent Christopher, Professor Grey, Tumblernaut]   # optional
+lineup: [Professor Grey, Tumblernaut, Wolf Ramsen]   # optional
 info: Kurzer Text auf Deutsch (optional).
 info_en: Short text in English (optional).
 ---
