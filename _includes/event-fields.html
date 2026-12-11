@@ -1,0 +1,9 @@
+{%- comment -%} Picks the English fields (title_en, location_en, info_en, flyer_en) on the English page, German otherwise. {%- endcomment -%}
+{%- assign e = include.e -%}
+{%- assign ev_title = e.title -%}{%- assign ev_loc = e.location | default: "" -%}{%- assign ev_info = e.info | default: "" -%}{%- assign ev_flyer = e.flyer | default: "" -%}{%- assign ev_link = e.link | default: "" -%}
+{%- if page.lang == "en" -%}
+{%- if e.title_en and e.title_en != "" -%}{%- assign ev_title = e.title_en -%}{%- endif -%}
+{%- if e.location_en and e.location_en != "" -%}{%- assign ev_loc = e.location_en -%}{%- endif -%}
+{%- if e.info_en and e.info_en != "" -%}{%- assign ev_info = e.info_en -%}{%- endif -%}
+{%- if e.flyer_en and e.flyer_en != "" -%}{%- assign ev_flyer = e.flyer_en -%}{%- endif -%}
+{%- endif -%}

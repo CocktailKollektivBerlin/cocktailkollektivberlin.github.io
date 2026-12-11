@@ -15,10 +15,10 @@
       {%- assign d = e.date | date: "%Y-%m-%d" -%}
       {%- assign m = e.date | date: "%-m" | minus: 1 -%}
       {%- assign wd = e.date | date: "%w" | plus: 0 -%}
-      {%- if page.lang == "en" and e.info_en -%}{%- assign info = e.info_en -%}{%- else -%}{%- assign info = e.info -%}{%- endif -%}
+      {%- include event-fields.html e=e -%}
       {%- assign is_next = false -%}{%- if d >= today and next_done != true -%}{%- assign is_next = true -%}{%- assign next_done = true -%}{%- endif %}
       <article class="event reveal{% if is_next %} is-next{% endif %}" data-event data-date="{{ d }}"
-               data-label="{{ e.date | date: '%d' }}. {{ t.events.months[m] }} · {{ e.title | escape }}"{% if d < today %} hidden{% endif %}>
+               data-label="{{ e.date | date: '%d' }}. {{ t.events.months[m] }} · {{ ev_title | escape }}"{% if d < today %} hidden{% endif %}>
         <div class="event__date">
           <span class="event__day">{{ e.date | date: "%d" }}</span>
           <span class="event__month">{{ t.events.months[m] }}</span>
@@ -26,24 +26,24 @@
         </div>
         <div class="event__body">
           <p class="event__meta">{{ t.events.weekdays[wd] }}{% if e.time and e.time != "" %} · {{ e.time }}{% endif %}</p>
-          <h3 class="event__title">{{ e.title }}</h3>
-          {%- if e.location and e.location != "" %}
+          <h3 class="event__title">{{ ev_title }}</h3>
+          {%- if ev_loc and ev_loc != "" %}
           <p class="event__loc">
-            {%- if e.maps and e.maps != "" -%}<a href="{{ e.maps }}" target="_blank" rel="noopener">{{ e.location }} <small>↗ {{ t.events.directions }}</small></a>
-            {%- else -%}{{ e.location }}{%- endif -%}
+            {%- if e.maps and e.maps != "" -%}<a href="{{ e.maps }}" target="_blank" rel="noopener">{{ ev_loc }} <small>↗ {{ t.events.directions }}</small></a>
+            {%- else -%}{{ ev_loc }}{%- endif -%}
           </p>
           {%- endif %}
           {%- if e.lineup and e.lineup.size > 0 %}
           <p class="event__label">{{ t.events.lineup }}</p>
           <ul class="chips">{% for a in e.lineup %}<li>{{ a }}</li>{% endfor %}</ul>
           {%- endif %}
-          {%- if info and info != "" %}<p class="event__info">{{ info }}</p>{% endif %}
+          {%- if ev_info and ev_info != "" %}<p class="event__info">{{ ev_info }}</p>{% endif %}
           {%- if e.link and e.link != "" %}
           <a class="btn btn--ghost" href="{{ e.link }}" target="_blank" rel="noopener">{{ t.events.more }} {% include icon.html name="arrow" %}</a>
           {%- endif %}
         </div>
-        {%- if e.flyer and e.flyer != "" %}
-        <img class="event__flyer photo" src="{{ '/assets/img/events/' | append: e.flyer | relative_url }}" alt="Flyer: {{ e.title | escape }}" loading="lazy">
+        {%- if ev_flyer and ev_flyer != "" %}
+        <img class="event__flyer photo" src="{{ '/assets/img/events/' | append: ev_flyer | relative_url }}" alt="Flyer: {{ ev_title | escape }}" loading="lazy">
         {%- endif %}
       </article>
       {%- endfor %}
@@ -65,11 +65,42 @@
       <ol class="archive__list">
         {%- assign past = events | reverse -%}
         {%- for e in past -%}
-        {%- assign d = e.date | date: "%Y-%m-%d" %}
+        {%- assign d = e.date | date: "%Y-%m-%d" -%}
+        {%- include event-fields.html e=e -%}
+        {%- assign has_more = false -%}
+        {%- if ev_flyer != "" or ev_info != "" or ev_link != "" or e.lineup.size > 0 -%}{%- assign has_more = true -%}{%- endif %}
         <li class="archive__item" data-archive-item data-date="{{ d }}"{% if d >= today %} hidden{% endif %}>
-          <span class="archive__date">{{ e.date | date: "%d.%m.%Y" }}</span>
-          <span class="archive__name">{% if e.link and e.link != "" %}<a href="{{ e.link }}" target="_blank" rel="noopener">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</span>
-          {%- if e.location and e.location != "" %}<span class="archive__loc">{{ e.location }}</span>{% endif %}
+          {%- if has_more %}
+          <details class="archive__details">
+            <summary class="archive__row">
+              <span class="archive__date">{{ e.date | date: "%d.%m.%Y" }}</span>
+              <span class="archive__name">{{ ev_title }}</span>
+              {%- if ev_loc and ev_loc != "" %}<span class="archive__loc">{{ ev_loc }}</span>{% endif %}
+              <span class="archive__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="archive__more">
+              {%- if ev_flyer and ev_flyer != "" %}
+              <img class="archive__flyer photo" src="{{ '/assets/img/events/' | append: ev_flyer | relative_url }}" alt="Flyer: {{ ev_title | escape }}" loading="lazy" width="1080" height="1350">
+              {%- endif %}
+              <div class="archive__text">
+                {%- if e.lineup and e.lineup.size > 0 %}
+                <p class="event__label">{{ t.events.lineup }}</p>
+                <ul class="chips chips--small">{% for a in e.lineup %}<li>{{ a }}</li>{% endfor %}</ul>
+                {%- endif %}
+                {%- if ev_info and ev_info != "" %}<p class="event__info">{{ ev_info }}</p>{% endif %}
+                {%- if e.link and e.link != "" %}
+                <a class="btn btn--ghost" href="{{ e.link }}" target="_blank" rel="noopener">{{ t.events.more }} {% include icon.html name="arrow" %}</a>
+                {%- endif %}
+              </div>
+            </div>
+          </details>
+          {%- else %}
+          <div class="archive__row">
+            <span class="archive__date">{{ e.date | date: "%d.%m.%Y" }}</span>
+            <span class="archive__name">{{ ev_title }}</span>
+            {%- if ev_loc and ev_loc != "" %}<span class="archive__loc">{{ ev_loc }}</span>{% endif %}
+          </div>
+          {%- endif %}
         </li>
         {%- endfor %}
       </ol>

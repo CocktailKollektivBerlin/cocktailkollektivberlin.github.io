@@ -46,7 +46,10 @@ Uploading images: open the folder (e.g. `assets/img/bar`), **Add file → Upload
 3. Paste, fill in, and **delete the line `published: false`**.
 
 - Upcoming events appear under *Termine*, the next one is highlighted in red and shown at the top of the page.
-- After the date has passed it moves to the **archive** automatically.
+- After the date has passed it moves to the **archive** automatically. There, visitors tap the
+  entry to open its flyer, line-up, text and link.
+- English versions: `title_en`, `location_en`, `info_en` and `flyer_en` (e.g. a flyer with English
+  text). Leave them out and the German one is shown.
 - If there is no upcoming event, the page shows **"TBA"**.
 - Flyer (optional): upload to `assets/img/events/` and write the file name into `flyer:`.
 

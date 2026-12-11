@@ -10,12 +10,15 @@
 # ============================================================
 published: false
 
-title: Save Free Rave
+title: Save Free Raves
+title_en: Save Free Raves
 date: 2027-05-01            # YYYY-MM-DD
 time: "14:00 – 22:00"       # optional
-location: Tempelhofer Feld  # optional
-maps: ""                    # optional: Google/OSM maps link
+location: Tempelhofer Feld Nord  # optional
+location_en: Tempelhofer Feld north  # optional
+maps: "https://maps.app.goo.gl/o6zrhFerKHJUuzWU9"                    # optional: Google/OSM maps link
 flyer: ""                   # optional: file in assets/img/events/
+flyer_en: ""                # optional: file in assets/img/events/
 link: ""                    # optional: Instagram post, RA page …
 lineup: [Professor Grey, Tumblernaut, Wolf Ramsen]   # optional
 info: Kurzer Text auf Deutsch (optional).

@@ -48,14 +48,14 @@ manifesto:
   sound_off: Ton aus
 
 bar:
-  kicker: Shaken, stirred & hausgemacht
+  kicker: Von Herzen geschüttelt und gerührt
   title: Bar
-  intro: Zwischen zwei Tracks wird gemixt – Craft Cocktails mit frischen Zutaten und Liebe zum Detail.
+  intro: Zwischen zwei Tracks wird gemixt – kreative Craft Cocktails mit frischen Zutaten und liebevoller Gestaltung.
   prev: Vorheriges Foto
   next: Nächstes Foto
 
 booking:
-  kicker: Euer Event, unser Sound, unsere Drinks
+  kicker: Sound und Drinks für euer Event
   title: Booking
   intro: Für Clubs, Venues, Festivals und private Feiern – wir bringen DJs, Cocktails oder beides.
   recommended: Das Komplettpaket
@@ -64,13 +64,13 @@ booking:
   options:
     - key: package
       title: DJs + Cocktails
-      text: Resident-DJs und eigene Cocktailbar – ein Abend aus einem Guss.
+      text: Resident-DJs und eigener Cocktail-Barkeeper – ein Abend aus einem Guss.
     - key: djs
       title: DJs
       text: Elektronische Musik von unseren Residents, abgestimmt auf euer Event.
     - key: cocktails
       title: Cocktails
-      text: Craft-Cocktail-Bar mit eigener Karte – klassisch bis experimentell.
+      text: Craft-Cocktail-Barkeeper mit eigener Karte – klassisch bis experimentell.
   mail_subject: "Booking-Anfrage:"
   mail_body: "Hallo Cocktail Kollektiv Berlin,\n\nwir interessieren uns für: {option}\n\nDatum:\nOrt / Venue:\nAnzahl Gäste:\nArt der Veranstaltung:\n\nViele Grüße\n"
 
