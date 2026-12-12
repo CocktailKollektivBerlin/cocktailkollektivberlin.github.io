@@ -41,6 +41,8 @@ events:
 residents:
   kicker: Die Menschen hinter den Decks
   title: Residents
+  listen: Reinhören
+  stop: Stopp
   guests_title: Gast-DJs
   guests_text: Unsere Decks sind offen – danke an alle Gast-DJs, die mit uns spielen und unsere Raves bunter machen!
   guests_invite: Du legst auf und teilst unsere Werte? Meld dich bei uns.

@@ -158,6 +158,90 @@
     } else { visible = true; update(); }
   });
 
+  /* ---------- Resident clips: tapping a DJ's photo plays a short silent clip
+     plus their music. The music loops without a gap (Web Audio). Tapping again,
+     scrolling the tile out of view or leaving the tab stops it. ---------- */
+  (function () {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-dj-play]"));
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!buttons.length || !AC) return;
+    var ctx = null, playing = null, buffers = {};
+
+    function load(url) {
+      if (!buffers[url]) {
+        buffers[url] = fetch(url)
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+          .then(function (data) { return new Promise(function (ok, fail) { ctx.decodeAudioData(data, ok, fail); }); });
+        buffers[url].catch(function () { delete buffers[url]; });
+      }
+      return buffers[url];
+    }
+    function label(btn, on) {
+      var l = btn.querySelector(".dj__play-label");
+      if (l) l.textContent = on ? l.dataset.on : l.dataset.off;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    function stop(btn) {
+      var tile = btn.closest(".dj"), video = tile.querySelector("[data-clip]");
+      btn._run = null;
+      label(btn, false);
+      tile.classList.remove("is-playing", "is-loading", "has-clip");
+      if (video && !video.paused) video.pause();
+      var a = btn._audio;
+      if (a) {
+        var now = ctx.currentTime;
+        a.gain.gain.cancelScheduledValues(now);
+        a.gain.gain.setValueAtTime(a.gain.gain.value, now);
+        a.gain.gain.linearRampToValueAtTime(0, now + 0.35);
+        a.src.stop(now + 0.4);
+        btn._audio = null;
+      }
+      if (playing === btn) playing = null;
+    }
+    function start(btn) {
+      if (playing) stop(playing);
+      playing = btn;
+      var run = {};
+      btn._run = run;
+      var tile = btn.closest(".dj"), video = tile.querySelector("[data-clip]");
+      if (!ctx) ctx = new AC();
+      if (ctx.state === "suspended") ctx.resume();
+      label(btn, true);
+      tile.classList.add("is-playing", "is-loading");
+      if (video && !reduceMotion) {
+        if (!video.getAttribute("src")) video.src = video.dataset.clip;
+        video.currentTime = 0;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      load(btn.dataset.audio).then(function (buffer) {
+        if (btn._run !== run) return;
+        var src = ctx.createBufferSource(), gain = ctx.createGain(), now = ctx.currentTime;
+        src.buffer = buffer;
+        src.loop = true;
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(1, now + 0.6);
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+        btn._audio = { src: src, gain: gain };
+        tile.classList.remove("is-loading");
+      }).catch(function () { if (btn._run === run) stop(btn); });
+    }
+
+    buttons.forEach(function (btn) {
+      var tile = btn.closest(".dj"), video = tile.querySelector("[data-clip]");
+      if (video) video.addEventListener("playing", function () { if (btn._run) tile.classList.add("has-clip"); });
+      btn.addEventListener("click", function () { if (btn._run) stop(btn); else start(btn); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting && btn._run) stop(btn);
+        }, { threshold: 0.35 }).observe(tile);
+      }
+    });
+    document.addEventListener("visibilitychange", function () { if (document.hidden && playing) stop(playing); });
+  })();
+
   /* ---------- Mixology flip cards ----------
      One second after a drink is in view, a small prompt ("Was ist das?") appears
      in the corner of its photo. Tap / click / Enter turns the card over. */

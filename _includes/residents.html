@@ -14,6 +14,20 @@
         <figure class="dj__photo">
           <img class="photo" src="{{ '/assets/img/residents/' | append: dj.photo | relative_url }}" alt="{{ dj.name }}"
                loading="lazy" width="960" height="1200"{% if dj.focus %} style="object-position: {{ dj.focus }}"{% endif %}>
+          {%- if dj.video and dj.audio %}
+          <video class="photo dj__video" muted loop playsinline preload="none" aria-hidden="true"
+                 data-clip="{{ '/assets/video/residents/' | append: dj.video | relative_url }}"></video>
+          <button class="dj__play" type="button" aria-pressed="false" aria-label="{{ t.residents.listen }}: {{ dj.name }}"
+                  data-dj-play data-audio="{{ '/assets/video/residents/' | append: dj.audio | relative_url }}">
+            <span class="dj__play-pill">
+              <span class="dj__play-icon" aria-hidden="true">
+                <svg class="dj__play-tri" viewBox="0 0 10 12"><path d="M1 1 L9 6 L1 11 Z"/></svg>
+                <span class="dj__play-eq"><i></i><i></i><i></i></span>
+              </span>
+              <span class="dj__play-label" data-off="{{ t.residents.listen }}" data-on="{{ t.residents.stop }}">{{ t.residents.listen }}</span>
+            </span>
+          </button>
+          {%- endif %}
           <figcaption class="dj__name">{{ dj.name }}</figcaption>
         </figure>
         <div class="dj__info">
