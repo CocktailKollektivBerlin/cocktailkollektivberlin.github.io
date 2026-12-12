@@ -16,13 +16,20 @@
       {%- if page.lang == "en" and c.ingredients_en -%}{%- assign ingredients = c.ingredients_en -%}{%- else -%}{%- assign ingredients = c.ingredients -%}{%- endif %}
       {%- if page.lang == "en" and c.taste_en -%}{%- assign taste = c.taste_en -%}{%- else -%}{%- assign taste = c.taste -%}{%- endif %}
       {%- assign photo = '/assets/img/bar/' | append: c.photo | relative_url %}
+      {%- capture media -%}
+        {%- if c.video -%}
+        <video class="photo drink__video" muted loop playsinline preload="none" poster="{{ photo }}" aria-label="{{ name | escape }}"
+               data-src="{{ '/assets/video/bar/' | append: c.video | relative_url }}"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}></video>
+        {%- else -%}
+        <img class="photo" src="{{ photo }}" alt="{{ name | escape }}" loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
+        {%- endif -%}
+      {%- endcapture %}
       <li class="drink" data-slide>
         <figure>
           {%- if about %}
           <div class="drink__card" data-flip role="button" tabindex="0" aria-pressed="false" aria-label="{{ name | escape }} – {{ t.bar.hint }}">
             <div class="drink__face drink__face--front">
-              <img class="photo" src="{{ photo }}" alt="{{ name | escape }}"
-                   loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
+              {{ media }}
               {% include drink-cue.html hint=t.bar.hint %}
             </div>
             <div class="drink__face drink__face--back">
@@ -46,8 +53,7 @@
             </div>
           </div>
           {%- else %}
-          <img class="photo" src="{{ photo }}" alt="{{ name | escape }}"
-               loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
+          {{ media }}
           {%- endif %}
           <figcaption class="drink__name">{{ name }}</figcaption>
         </figure>

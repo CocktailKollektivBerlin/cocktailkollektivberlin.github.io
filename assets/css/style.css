@@ -371,7 +371,7 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 /* bar */
 .drink { width: min(80vw, 24rem); }
 .drink figure { margin: 0; }
-.drink img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--grey-900); }
+.drink img, .drink video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--grey-900); }
 .drink__name {
   font-family: var(--font-hand); font-size: 1.55rem; line-height: 1.1;
   color: var(--grey-400);
@@ -388,7 +388,7 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
   transition: transform .9s var(--ease);
 }
-.drink__face--front img { height: 100%; }
+.drink__face--front img, .drink__face--front video { height: 100%; }
 .drink__face--back { transform: rotateY(-180deg); }
 .drink__card.is-flipped .drink__face--front { transform: rotateY(180deg); }
 .drink__card.is-flipped .drink__face--back { transform: rotateY(0deg); }

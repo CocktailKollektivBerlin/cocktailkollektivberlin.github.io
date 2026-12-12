@@ -132,6 +132,32 @@
     measure();
   });
 
+  /* ---------- Mixology clips: a drink with a video plays it (silent, looping)
+     only while it is the drink in view; the file loads the first time. ---------- */
+  document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
+    var videos = Array.prototype.slice.call(carousel.querySelectorAll("video[data-src]"));
+    if (!videos.length) return;
+    var visible = false;
+    function update() {
+      videos.forEach(function (v) {
+        var slide = v.closest("[data-slide]");
+        var on = visible && !reduceMotion && slide && slide.classList.contains("is-active");
+        if (on) {
+          if (!v.getAttribute("src")) v.src = v.dataset.src;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }
+    carousel.addEventListener("slidechange", update);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; update(); }, { threshold: 0.4 })
+        .observe(carousel.querySelector("[data-track]"));
+    } else { visible = true; update(); }
+  });
+
   /* ---------- Mixology flip cards ----------
      One second after a drink is in view, a small prompt ("Was ist das?") appears
      in the corner of its photo. Tap / click / Enter turns the card over. */

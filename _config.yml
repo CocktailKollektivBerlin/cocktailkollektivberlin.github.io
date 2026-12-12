@@ -52,7 +52,10 @@ collections:
 
 exclude:
   - Images/
+  - source-mages/
+  - source-images/
   - videos/
+  - source-videos/
   - tools/
   - vendor/
   - README.md

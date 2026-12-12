@@ -5,6 +5,8 @@
 #  name:      name in German (cocktail names usually stay the same)
 #  name_en:   optional English name (if different)
 #  focus:     optional – which part of the photo to keep, e.g. "50% 30%"
+#  video:     optional – a short clip in assets/video/bar/ shown instead of the photo
+#             (plays silently on loop while the drink is in view; "photo" is then its still image)
 #
 #  Back of the card (shown when someone taps the photo):
 #  about:     one or two short sentences in German
@@ -24,15 +26,6 @@
   ingredients_en: [Espresso, vodka, coffee liqueur]
   taste_en: [bittersweet, velvety]
 
-- photo: clover-club-2023-05-20.jpg
-  name: Clover Club
-  about: Ein Vorkriegs-Klassiker aus Philadelphia – Gin und Himbeere, frisch und säuerlich, mit seidigem Schaum.
-  about_en: A pre-Prohibition classic from Philadelphia – gin and raspberry, fresh and tart, with a silky foam.
-  ingredients: [Gin, Himbeere, Zitrone, Eiweiß]
-  taste: [fruchtig, säuerlich, seidig]
-  ingredients_en: [Gin, raspberry, lemon, egg white]
-  taste_en: [fruity, tart, silky]
-
 - photo: porn-star-martini-2023-09-22.jpg
   name: Porn Star Martini
   about: Passionsfrucht und Vanille, fruchtig und süß – dazu ein Gläschen Sekt zum Nachspülen.
@@ -41,6 +34,27 @@
   taste: [fruchtig, süß]
   ingredients_en: [Vanilla vodka, passion fruit, lime, sparkling wine]
   taste_en: [fruity, sweet]
+
+# PLEASE CHECK – guessed from the name
+- photo: new-york-sour-2023-10-17-poster.jpg
+  video: new-york-sour-2023-10-17.mp4
+  name: New York Sour mit Erdbeer-Käsekuchen
+  name_en: New York Sour with strawberry cheesecake
+  about: Whiskey Sour mit einem Schuss Rotwein obendrauf – und als Begleitung ein Stück Erdbeer-Käsekuchen.
+  about_en: A whiskey sour topped with a float of red wine – paired with a slice of strawberry cheesecake.
+  ingredients: [Whiskey, Zitrone, Rotwein, Käsekuchen]
+  taste: [sauer, cremig]
+  ingredients_en: [Whiskey, lemon, red wine, cheesecake]
+  taste_en: [sour, creamy]
+
+- photo: clover-club-2023-05-20.jpg
+  name: Clover Club
+  about: Ein Vorkriegs-Klassiker aus Philadelphia – Gin und Himbeere, frisch und säuerlich, mit seidigem Schaum.
+  about_en: A pre-Prohibition classic from Philadelphia – gin and raspberry, fresh and tart, with a silky foam.
+  ingredients: [Gin, Himbeere, Zitrone, Eiweiß]
+  taste: [fruchtig, säuerlich, seidig]
+  ingredients_en: [Gin, raspberry, lemon, egg white]
+  taste_en: [fruity, tart, silky]
 
 # PLEASE CHECK – guessed from the name
 - photo: tiki-max-2023-06-16.jpg
@@ -111,18 +125,6 @@
   taste: [herb, frisch]
   ingredients_en: [Gin, butterfly pea, homemade tonic]
   taste_en: [bitter, fresh]
-
-# PLEASE CHECK – guessed from the name
-- photo: new-york-sour-with-strawberry-cheese-cake-2023-10-17.jpg
-  name: New York Sour mit Erdbeer-Käsekuchen
-  name_en: New York Sour with strawberry cheesecake
-  focus: "28% 50%"
-  about: Whiskey Sour mit einem Schuss Rotwein obendrauf – und als Begleitung ein Stück Erdbeer-Käsekuchen.
-  about_en: A whiskey sour topped with a float of red wine – paired with a slice of strawberry cheesecake.
-  ingredients: [Whiskey, Zitrone, Rotwein, Käsekuchen]
-  taste: [sauer, cremig]
-  ingredients_en: [Whiskey, lemon, red wine, cheesecake]
-  taste_en: [sour, creamy]
 
 # PLEASE CHECK – guessed from the name
 - photo: savory-creation-2023-03-25.jpg

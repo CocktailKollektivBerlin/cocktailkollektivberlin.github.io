@@ -80,6 +80,11 @@ The last four lines are the back of the card: a second after the drink is in vie
 curls up with "Was ist das?", and tapping it turns the card over. Without `about:` the photo
 simply doesn't turn. Keep the text short so it fits on a phone.
 
+A drink can show a short video instead of the photo: put the clip in `assets/video/bar/` and add
+`video: my-clip.mp4` to the drink. It plays silently on loop while that drink is in view, and
+`photo:` becomes its still image. Keep clips small (about 576×720, no sound, a few MB) – ask
+Claude to prepare one from an original.
+
 ## Manifesto video
 
 The video at the end of the manifesto is set in the top lines of `_texts/manifest-de.md`
