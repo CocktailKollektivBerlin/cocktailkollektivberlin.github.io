@@ -397,10 +397,10 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 .cue { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease); }
 .drink__card.is-cued .cue { opacity: 1; }
 .cue__corner, .cue__art { position: absolute; top: 0; right: 0; width: 10.8rem; height: 8.1rem; }
-.cue__corner { /* semi-transparent triangle so the text reads on any photo */
-  background: rgba(10,10,10,.55);
-  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
+.cue__corner { /* semi-transparent triangle so the text reads on any photo.
+  Drawn as a gradient (not clip-path + blur), so it keeps its shape while the card turns. */
+  background: linear-gradient(to top right, transparent calc(50% - .5px), rgb(10,10,10) calc(50% + .5px));
+  opacity: .6;
 }
 .cue__art { overflow: visible; }
 .cue__edge { stroke: rgba(241,239,235,.25); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -412,8 +412,8 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 .drink__card.is-cued .cue__line { stroke-dashoffset: 0; }
 .cue__text { fill: #f1efeb; font-family: var(--font-head); font-style: italic; font-weight: 500; font-size: 10.5px; letter-spacing: .02em; }
 @media (hover: hover) {
-  .cue__corner { transition: background .4s; }
-  .drink__card:hover .cue__corner { background: rgba(10,10,10,.7); }
+  .cue__corner { transition: opacity .4s; }
+  .drink__card:hover .cue__corner { opacity: .72; }
 }
 
 /* ---------- Back of the card ---------- */
