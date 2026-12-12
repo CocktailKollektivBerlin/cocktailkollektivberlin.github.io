@@ -10,6 +10,7 @@ permalink: /datenschutz/
 Stephan Lessig  
 Straße der Pariser Kommune 17  
 10243 Berlin  
+Telefon: [+49 1573 9266701](tel:+4915739266701)  
 E-Mail: [{{ site.email }}](mailto:{{ site.email }})
 
 ## 2. Das Wichtigste in Kürze

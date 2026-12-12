@@ -2,7 +2,7 @@
   <div class="hero__bg" style="background-image:url('{{ '/assets/img/hero.jpg' | relative_url }}')" aria-hidden="true"></div>
   <div class="hero__inner">
     <img class="hero__logo" src="{{ '/assets/img/logo.png' | relative_url }}" alt="Logo: Cocktailglas mit roter Kirsche" width="310" height="315">
-    <p class="kicker hero__kicker">{{ t.hero.kicker }}</p>
+    {%- if t.hero.kicker and t.hero.kicker != "" %}<p class="kicker hero__kicker">{{ t.hero.kicker }}</p>{% endif %}
     <h1 class="hero__name name-font">Cocktail Kollektiv <span>Berlin</span></h1>
     <p class="hero__tagline">{{ t.hero.tagline }}</p>
     <a class="next-pill" href="#events" data-next-pill>

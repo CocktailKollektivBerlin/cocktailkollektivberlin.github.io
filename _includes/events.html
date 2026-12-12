@@ -14,7 +14,7 @@
       {%- for e in events -%}
       {%- assign d = e.date | date: "%Y-%m-%d" -%}
       {%- assign m = e.date | date: "%-m" | minus: 1 -%}
-      {%- assign wd = e.date | date: "%w" | plus: 0 -%}
+      {%- assign wd = e.date | date: "%u" | minus: 1 -%}
       {%- include event-fields.html e=e -%}
       {%- assign is_next = false -%}{%- if d >= today and next_done != true -%}{%- assign is_next = true -%}{%- assign next_done = true -%}{%- endif %}
       <article class="event reveal{% if is_next %} is-next{% endif %}" data-event data-date="{{ d }}"

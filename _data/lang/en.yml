@@ -19,30 +19,30 @@ nav:
   close: Close menu
 
 hero:
-  kicker: Save Free Raves
+  kicker: ""
   tagline: Electronic music · Free open airs · Craft cocktails
   next: Next open air
   tba: TBA – more soon
   scroll: Scroll down
 
 events:
-  kicker: Outdoors. Free. Political.
+  kicker: Dancing. Socializing. Being.
   title: Events
   tba_title: Next free open air
   tba_big: TBA
-  tba_text: We're already planning. Follow us on Instagram – you'll hear it there first.
+  tba_text: We're already planning. Follow us on socials for updates!
   lineup: Line-up
   more: More info
   directions: Directions
   archive: Archive
   months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
-  weekdays: [Sun, Mon, Tue, Wed, Thu, Fri, Sat]
+  weekdays: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
 
 residents:
   kicker: The people behind the decks
   title: Residents
   guests_title: Guest DJs
-  guests_text: Our decks are open – thank you to every guest DJ who has played with us and made our raves more colourful!
+  guests_text: Our decks are open – thank you to all guest DJs who play with us and make our raves more colourful!
   guests_invite: You DJ and share our values? Get in touch.
   guests_subject: "Guest DJ"
 
@@ -62,7 +62,7 @@ bar:
 collabs:
   kicker: Louder together
   title: Collabs
-  intro: Are you a non-commercial collective too? Let's start events together – free open airs, demo raves, parties.
+  intro: Are you a non-commercial collective too? Let's start events together – free open airs, demo raves, parties!
   email: Email
   mail_subject: "Collab request"
   mail_body: "Hi Cocktail Kollektiv Berlin,\n\nWho we are:\nOur idea:\nWhen / where:\n\nBest regards\n"
