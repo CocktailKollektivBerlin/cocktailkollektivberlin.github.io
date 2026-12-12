@@ -141,6 +141,7 @@
       video.src = video.dataset.src;
       video.muted = true;
       video.preload = "auto";
+      if (video.textTracks && video.textTracks[0]) video.textTracks[0].mode = "showing"; /* subtitles on by default */
     }
     function play() {
       var p = video.play();

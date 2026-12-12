@@ -6,6 +6,7 @@ statement: Bezahlbares Tanzen, Sozialisieren und Dasein – indoor und outdoor!
 # Video am Ende des Manifests (leer lassen = kein Video)
 video: /assets/video/manifest.mp4
 video_poster: /assets/img/manifest-video.jpg
+video_subtitles: /assets/video/manifest-de.vtt   # Untertitel (WebVTT), leer = keine
 video_caption: 03.10.2026 · Save Free Raves
 # "Was kann ich tun?" – aufklappbar unter dem Video. text: optional, Markdown erlaubt.
 todo_title: Was kann ich tun?

@@ -80,6 +80,10 @@ and `_texts/manifest-en.md` (`video:`, `video_poster:`, `video_caption:`). Leave
 It plays silent and in black & white; a tap turns on sound and colour. It is only downloaded
 once the visitor scrolls close to it, so the rest of the page stays fast.
 
+Subtitles are separate text files (`video_subtitles:`): `assets/video/manifest-de.vtt` for the German
+page and `manifest-en.vtt` for the English one. Each is plain text with times – fix a typo directly
+there. Words wrapped in `<c.hl>…</c>` get a cherry-red background once sound and colour are on.
+
 To swap the video, keep it **small**: an original phone video can be 150 MB, the website version
 should be under ~10 MB (GitHub refuses files over 100 MB). Shrink it with e.g. HandBrake (free,
 preset "Fast 720p30", then lower the quality slider) or ask whoever maintains the site.

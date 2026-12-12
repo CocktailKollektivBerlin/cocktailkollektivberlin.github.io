@@ -419,6 +419,9 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
   filter: grayscale(1) contrast(1.08); transition: filter .8s var(--ease);
 }
 .mvideo.is-live .mvideo__el { filter: none; }
+/* Website subtitles: font + size are set here */
+.mvideo__el::cue { font-family: "Jost", system-ui, sans-serif; font-weight: 400; font-size: 1.3rem; line-height: 1.3; color: #fff; background: rgba(10,10,10,.6); }
+.mvideo__el::cue(.hl) { color: #fff; background: #c42f2b; }
 .mvideo__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .9rem; }
 .mvideo__btn { white-space: nowrap; flex: none;
   display: inline-flex; align-items: center; gap: .5rem;

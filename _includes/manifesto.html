@@ -31,7 +31,11 @@
       <div class="mvideo__frame">
         <video class="mvideo__el" muted loop playsinline preload="none"
                data-src="{{ m.video | relative_url }}"{% if m.video_poster %} data-poster="{{ m.video_poster | relative_url }}"{% endif %}
-               aria-label="{{ t.manifesto.video_label }}"></video>
+               aria-label="{{ t.manifesto.video_label }}">
+          {%- if m.video_subtitles and m.video_subtitles != "" %}
+          <track kind="subtitles" src="{{ m.video_subtitles | relative_url }}" srclang="{{ page.lang }}" label="{% if page.lang == 'en' %}English{% else %}Deutsch{% endif %}" default>
+          {%- endif %}
+        </video>
       </div>
       <div class="mvideo__bar">
         <button class="mvideo__btn" type="button" aria-pressed="false" data-video-toggle

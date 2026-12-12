@@ -6,6 +6,7 @@ statement: Affordable dancing, socialising and simply being – indoors and outd
 # Video at the end of the manifesto (leave empty = no video)
 video: /assets/video/manifest.mp4
 video_poster: /assets/img/manifest-video.jpg
+video_subtitles: /assets/video/manifest-en.vtt   # subtitles (WebVTT), empty = none
 video_caption: Oct 3, 2026 · Save Free Raves
 # "What can I do?" – expandable below the video. text: optional, Markdown allowed.
 todo_title: What can I do?
