@@ -1,0 +1,14 @@
+{%- comment -%}
+  The prompt in the photo's top-right corner that invites people to turn the card:
+  a semi-transparent triangle with "Was ist das?" along its edge (near the corner) and
+  two fine corner lines pointing towards the middle of the photo. include.hint: the text.
+{%- endcomment -%}
+<span class="cue" aria-hidden="true">
+  <span class="cue__corner"></span>
+  <svg class="cue__art" viewBox="0 0 100 75">
+    <line class="cue__edge" x1="0" y1="0" x2="100" y2="75"/>
+    <path class="cue__line" d="M53.5 20.9 V34.9 H67.5"/>
+    <path class="cue__line" d="M59.5 20.9 V28.9 H67.5"/>
+    <text class="cue__text" x="73.5" y="19.9" transform="rotate(36.87 73.5 19.9)" text-anchor="middle" dominant-baseline="middle">{{ include.hint }}</text>
+  </svg>
+</span>

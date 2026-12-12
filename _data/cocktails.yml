@@ -1,56 +1,147 @@
 # ============================================================
-#  BAR – photos in the cocktail carousel, shown in this order.
+#  MIXOLOGY – photos in the cocktail carousel, shown in this order.
 #
-#  photo:    file in assets/img/bar/
-#  name:     name in German (cocktail names usually stay the same)
-#  name_en:  optional English name (if different)
-#  focus:    optional – which part of the photo to keep, e.g. "50% 30%"
+#  photo:     file in assets/img/bar/
+#  name:      name in German (cocktail names usually stay the same)
+#  name_en:   optional English name (if different)
+#  focus:     optional – which part of the photo to keep, e.g. "50% 30%"
+#
+#  Back of the card (shown when someone taps the photo):
+#  about:     one or two short sentences in German
+#  about_en:  the same in English
+#  ingredients: main ingredients in German, in [ ] separated by commas
+#  taste:     how it tastes, in German, same format
+#  ingredients_en / taste_en: the same in English
+#  Leave "about" out and the photo simply doesn't flip.
 # ============================================================
 
 - photo: espresso-martini-variation-2023-09-08.jpg
   name: Espresso Martini Variation
+  about: Unsere Version des Klassikers – frisch gezogener Espresso, Wodka und Kaffeelikör, kräftig geschüttelt bis zur samtigen Crema.
+  about_en: Our take on the classic – freshly pulled espresso, vodka and coffee liqueur, shaken hard for a velvety crema.
+  ingredients: [Espresso, Wodka, Kaffeelikör]
+  taste: [süß-bitter, samtig]
+  ingredients_en: [Espresso, vodka, coffee liqueur]
+  taste_en: [bittersweet, velvety]
 
 - photo: clover-club-2023-05-20.jpg
   name: Clover Club
+  about: Ein Vorkriegs-Klassiker aus Philadelphia – Gin und Himbeere, frisch und säuerlich, mit seidigem Schaum.
+  about_en: A pre-Prohibition classic from Philadelphia – gin and raspberry, fresh and tart, with a silky foam.
+  ingredients: [Gin, Himbeere, Zitrone, Eiweiß]
+  taste: [fruchtig, säuerlich, seidig]
+  ingredients_en: [Gin, raspberry, lemon, egg white]
+  taste_en: [fruity, tart, silky]
 
 - photo: porn-star-martini-2023-09-22.jpg
   name: Porn Star Martini
+  about: Passionsfrucht und Vanille, fruchtig und süß – dazu ein Gläschen Sekt zum Nachspülen.
+  about_en: Passion fruit and vanilla, fruity and sweet – served with a shot of sparkling wine on the side.
+  ingredients: [Vanille-Wodka, Passionsfrucht, Limette, Sekt]
+  taste: [fruchtig, süß]
+  ingredients_en: [Vanilla vodka, passion fruit, lime, sparkling wine]
+  taste_en: [fruity, sweet]
 
+# PLEASE CHECK – guessed from the name
 - photo: tiki-max-2023-06-16.jpg
   name: Tiki Max
+  about: Tiki in groß – mehrere Rums, tropische Früchte und warme Gewürze. Urlaub im Glas.
+  about_en: Tiki, maxed out – several rums, tropical fruit and warm spices. A holiday in a glass.
+  ingredients: [Rum, Ananas, Limette, Gewürze]
+  taste: [tropisch, würzig]
+  ingredients_en: [Rum, pineapple, lime, spices]
+  taste_en: [tropical, spiced]
 
+# PLEASE CHECK – guessed from the name
 - photo: color-changing-creation-in-an-ice-ball-inspired-by-the-aviary-2023-03-25.jpg
   name: Farbwechsel-Kreation in einer Eiskugel (inspiriert von The Aviary)
   name_en: Colour-changing creation in an ice ball (inspired by The Aviary)
+  about: Der Drink ist in einer Eiskugel eingeschlossen. Aufbrechen, und er wechselt die Farbe – inspiriert von der Bar „The Aviary“ in Chicago.
+  about_en: The drink is sealed inside a ball of ice. Crack it open and it changes colour – inspired by The Aviary bar in Chicago.
+  ingredients: [Eiskugel]
+  taste: [verspielt, überraschend]
+  ingredients_en: [Ice ball]
+  taste_en: [playful, surprising]
 
 - photo: frozen-strawberry-daiquiri-2024-03-22.jpg
   name: Frozen Strawberry Daiquiri
+  about: Rum, reife Erdbeeren und Limette, zu einem eiskalten Sorbet gemixt.
+  about_en: Rum, ripe strawberries and lime, blended into an ice-cold slush.
+  ingredients: [Rum, Erdbeere, Limette]
+  taste: [eiskalt, fruchtig]
+  ingredients_en: [Rum, strawberry, lime]
+  taste_en: [ice-cold, fruity]
 
 - photo: watermelon-spritz-2023-06-16.jpg
   name: Watermelon Spritz
+  about: Frische Wassermelone mit Prosecco und Soda – leicht, prickelnd, sommerlich.
+  about_en: Fresh watermelon with prosecco and soda – light, bubbly and summery.
+  ingredients: [Wassermelone, Prosecco, Soda]
+  taste: [leicht, prickelnd]
+  ingredients_en: [Watermelon, prosecco, soda]
+  taste_en: [light, bubbly]
 
+# PLEASE CHECK – guessed from the name
 - photo: sour-passion-fruit-spritz-2026-07-19.jpg
   name: Sour Passion Fruit Spritz
   focus: "89% 50%"
+  about: Ein Spritz mit Biss – Passionsfrucht, viel Zitrus und Prosecco, eher sauer als süß.
+  about_en: A spritz with a bite – passion fruit, plenty of citrus and prosecco, more sour than sweet.
+  ingredients: [Passionsfrucht, Zitrone, Prosecco]
+  taste: [sauer, prickelnd]
+  ingredients_en: [Passion fruit, lemon, prosecco]
+  taste_en: [sour, bubbly]
 
 - photo: paloma-2024-09-26.jpg
   name: Paloma
   focus: "85% 50%"
+  about: Mexikos Lieblingsdrink – Tequila und Grapefruit, herb und erfrischend, mit einer Prise Salz.
+  about_en: Mexico's favourite drink – tequila and grapefruit, bitter and refreshing, with a pinch of salt.
+  ingredients: [Tequila, Grapefruit, Limette, Salz]
+  taste: [herb, erfrischend]
+  ingredients_en: [Tequila, grapefruit, lime, salt]
+  taste_en: [bitter, refreshing]
 
 - photo: gin-tonic-with-color-changing-gin-and-homemade-tonic-2023-08-11.jpg
   name: Gin Tonic mit Farbwechsel-Gin und hausgemachtem Tonic
   name_en: Gin & Tonic with colour-changing gin and homemade tonic
+  about: Der Gin ist mit Schmetterlingserbse gefärbt und tiefblau. Kommt unser hausgemachtes Tonic dazu, wird er rosa.
+  about_en: The gin is coloured with butterfly pea flower and deep blue. Add our homemade tonic and it turns pink.
+  ingredients: [Gin, Schmetterlingserbse, hausgemachtes Tonic]
+  taste: [herb, frisch]
+  ingredients_en: [Gin, butterfly pea, homemade tonic]
+  taste_en: [bitter, fresh]
 
+# PLEASE CHECK – guessed from the name
 - photo: new-york-sour-with-strawberry-cheese-cake-2023-10-17.jpg
   name: New York Sour mit Erdbeer-Käsekuchen
   name_en: New York Sour with strawberry cheesecake
   focus: "28% 50%"
+  about: Whiskey Sour mit einem Schuss Rotwein obendrauf – und als Begleitung ein Stück Erdbeer-Käsekuchen.
+  about_en: A whiskey sour topped with a float of red wine – paired with a slice of strawberry cheesecake.
+  ingredients: [Whiskey, Zitrone, Rotwein, Käsekuchen]
+  taste: [sauer, cremig]
+  ingredients_en: [Whiskey, lemon, red wine, cheesecake]
+  taste_en: [sour, creamy]
 
+# PLEASE CHECK – guessed from the name
 - photo: savory-creation-2023-03-25.jpg
   name: Herzhafte Spreewald-Kreation
   name_en: Savoury creation
+  about: Herzhaft statt süß – mit Aromen aus dem Spreewald, salzig, würzig und überraschend frisch.
+  about_en: Savoury, not sweet – with flavours from the Spreewald, salty, spicy and surprisingly fresh.
+  ingredients: [Gurke, Dill]
+  taste: [salzig, würzig]
+  ingredients_en: [Pickle, dill]
+  taste_en: [salty, spicy]
 
 - photo: sours-2023-06-11.jpg
   name: Sours aller Art
   name_en: Sours variety
   focus: "33% 50%"
+  about: Die Familie der Sours – Spirituose, frischer Zitrus und ein Hauch Süße, oft mit Schaum. Ihr wählt, wir mixen.
+  about_en: The sour family – a spirit, fresh citrus and a touch of sweetness, often with foam. You pick, we mix.
+  ingredients: [Zitrone, Zucker, Eiweiß]
+  taste: [sauer, schaumig]
+  ingredients_en: [Lemon, sugar, egg white]
+  taste_en: [sour, frothy]

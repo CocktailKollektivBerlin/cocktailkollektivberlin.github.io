@@ -5,6 +5,14 @@
   root.classList.add("js");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Links to other websites always open in a new tab ---------- */
+  document.querySelectorAll("a[href]").forEach(function (a) {
+    if (/^https?:$/.test(a.protocol) && a.hostname !== location.hostname) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+  });
+
   /* ---------- Mobile menu ---------- */
   var burger = document.querySelector(".burger");
   function setMenu(open) {
@@ -86,6 +94,7 @@
       current = i;
       slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
       if (count) count.textContent = pad(i + 1) + " / " + pad(slides.length);
+      carousel.dispatchEvent(new CustomEvent("slidechange"));
     }
     function go(i) {
       i = Math.max(0, Math.min(slides.length - 1, i));
@@ -121,6 +130,44 @@
     window.addEventListener("resize", measure);
     setActive(0);
     measure();
+  });
+
+  /* ---------- Mixology flip cards ----------
+     One second after a drink is in view, a small prompt ("Was ist das?") appears
+     in the corner of its photo. Tap / click / Enter turns the card over. */
+  document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
+    var cards = Array.prototype.slice.call(carousel.querySelectorAll("[data-flip]"));
+    if (!cards.length) return;
+    var visible = false, timer = null;
+
+    function flip(card, on) {
+      card.classList.toggle("is-flipped", on);
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    cards.forEach(function (card) {
+      card.addEventListener("click", function () { flip(card, !card.classList.contains("is-flipped")); });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
+      });
+    });
+
+    function update() {
+      clearTimeout(timer);
+      var active = carousel.querySelector("[data-slide].is-active [data-flip]");
+      cards.forEach(function (card) {
+        if (card !== active) { card.classList.remove("is-cued"); flip(card, false); }
+      });
+      if (visible && active && !active.classList.contains("is-cued")) {
+        timer = setTimeout(function () { active.classList.add("is-cued"); }, 1000);
+      }
+    }
+    carousel.addEventListener("slidechange", update);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        update();
+      }, { threshold: 0.6 }).observe(carousel.querySelector("[data-track]"));
+    } else { visible = true; update(); }
   });
 
 

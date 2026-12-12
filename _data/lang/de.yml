@@ -12,9 +12,9 @@ nav:
   events: Termine
   residents: Residents
   manifesto: Manifest
-  bar: Bar
+  mixology: Mixology
   collabs: Collabs
-  booking: Booking
+  offering: Angebote
   open: Menü öffnen
   close: Menü schließen
 
@@ -54,10 +54,14 @@ manifesto:
 
 bar:
   kicker: Von Herzen geschüttelt und gerührt
-  title: Bar
+  title: Mixology
   intro: Zwischen zwei Tracks wird gemixt – kreative Craft Cocktails mit frischen Zutaten und liebevoller Gestaltung.
   prev: Vorheriges Foto
   next: Nächstes Foto
+  hint: Was ist das?
+  back: Zurück zum Foto
+  ingredients: Zutaten
+  taste: Geschmack
 
 collabs:
   kicker: Gemeinsam lauter
@@ -69,23 +73,11 @@ collabs:
 
 booking:
   kicker: Sound und Drinks für euer Event
-  title: Booking
+  title: Angebote
   intro: Für Clubs, Venues, Festivals und private Feiern – wir bringen DJs, Cocktails oder beides.
-  recommended: Das Komplettpaket
-  button: Anfragen
-  instagram: Oder schreibt uns auf Instagram
-  options:
-    - key: package
-      title: DJs + Cocktails
-      text: Resident-DJs und eigener Cocktail-Barkeeper – ein Abend aus einem Guss.
-    - key: djs
-      title: DJs
-      text: Elektronische Musik von unseren Residents, abgestimmt auf euer Event.
-    - key: cocktails
-      title: Cocktails
-      text: Craft-Cocktail-Barkeeper mit eigener Karte – klassisch bis experimentell.
-  mail_subject: "Booking-Anfrage:"
-  mail_body: "Hallo Cocktail Kollektiv Berlin,\n\nwir interessieren uns für: {option}\n\nDatum:\nOrt / Venue:\nAnzahl Gäste:\nArt der Veranstaltung:\n\nViele Grüße\n"
+  email: E-Mail
+  mail_subject: "Anfrage"
+  mail_body: "Hallo Cocktail Kollektiv Berlin,\n\nwir interessieren uns für (bitte ankreuzen):\n[ ] DJs + Cocktails\n[ ] DJs\n[ ] Cocktails\n\nDatum:\nOrt / Venue:\nAnzahl Gäste:\nArt der Veranstaltung:\n\nViele Grüße\n"
 
 footer:
   claim: Nicht-kommerziell. Mit Liebe in Berlin gemixt.

@@ -11,7 +11,7 @@ Built automatically by GitHub from simple text files – **you only ever edit te
 |-----------------------------------------|-----------------------------------------|
 | an event (add, change, remove)          | `_events/` – one file per event         |
 | resident DJs                            | `_data/residents.yml`                   |
-| cocktail photos in the bar carousel     | `_data/cocktails.yml` + `assets/img/bar/` |
+| cocktail photos in Mixology            | `_data/cocktails.yml` + `assets/img/bar/` |
 | manifesto text                          | `_texts/manifest-de.md`, `_texts/manifest-en.md` |
 | menu, headings, buttons, small texts    | `_data/lang/de.yml`, `_data/lang/en.yml` |
 | e-mail address, social media & group links (Instagram, Luma, Signal, WhatsApp) | `_config.yml` |
@@ -63,14 +63,22 @@ Social links: `instagram`, `soundcloud`, `mixcloud`, `residentadvisor`, `bandcam
 `youtube`, `telegram`, `facebook`, `tiktok`, `website`, `email`. Empty or missing = no icon.
 The placeholders `"#"` still need to be replaced with real links.
 
-## Bar photos
+## Mixology photos and descriptions
 
-Upload the photo to `assets/img/bar/`, then add two lines to `_data/cocktails.yml`:
+Upload the photo to `assets/img/bar/`, then add the drink to `_data/cocktails.yml`:
 
 ```yaml
 - photo: my-new-drink.jpg
   name: Name of the drink
+  about: Ein oder zwei kurze Sätze auf Deutsch.
+  about_en: One or two short sentences in English.
+  notes: [Gin, Zitrone, frisch]
+  notes_en: [Gin, lemon, fresh]
 ```
+
+The last four lines are the back of the card: a second after the drink is in view its corner
+curls up with "Was ist das?", and tapping it turns the card over. Without `about:` the photo
+simply doesn't turn. Keep the text short so it fits on a phone.
 
 ## Manifesto video
 

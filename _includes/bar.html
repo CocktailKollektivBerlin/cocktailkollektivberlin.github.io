@@ -1,4 +1,5 @@
-<section class="section bar" id="bar" data-section>
+{%- comment -%} "Mixology" – photos + descriptions: _data/cocktails.yml, texts: _data/lang/*.yml → bar {%- endcomment -%}
+<section class="section bar" id="mixology" data-section>
   <div class="wrap">
     <header class="section__head reveal">
       <p class="kicker">{{ t.bar.kicker }}</p>
@@ -11,10 +12,43 @@
     <ul class="slider__track" data-track>
       {%- for c in site.data.cocktails %}
       {%- if page.lang == "en" and c.name_en -%}{%- assign name = c.name_en -%}{%- else -%}{%- assign name = c.name -%}{%- endif %}
+      {%- if page.lang == "en" and c.about_en -%}{%- assign about = c.about_en -%}{%- else -%}{%- assign about = c.about -%}{%- endif %}
+      {%- if page.lang == "en" and c.ingredients_en -%}{%- assign ingredients = c.ingredients_en -%}{%- else -%}{%- assign ingredients = c.ingredients -%}{%- endif %}
+      {%- if page.lang == "en" and c.taste_en -%}{%- assign taste = c.taste_en -%}{%- else -%}{%- assign taste = c.taste -%}{%- endif %}
+      {%- assign photo = '/assets/img/bar/' | append: c.photo | relative_url %}
       <li class="drink" data-slide>
         <figure>
-          <img class="photo" src="{{ '/assets/img/bar/' | append: c.photo | relative_url }}" alt="{{ name | escape }}"
+          {%- if about %}
+          <div class="drink__card" data-flip role="button" tabindex="0" aria-pressed="false" aria-label="{{ name | escape }} – {{ t.bar.hint }}">
+            <div class="drink__face drink__face--front">
+              <img class="photo" src="{{ photo }}" alt="{{ name | escape }}"
+                   loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
+              {% include drink-cue.html hint=t.bar.hint %}
+            </div>
+            <div class="drink__face drink__face--back">
+              <img class="drink__back-photo" src="{{ photo }}" alt="" loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
+              <div class="drink__back-body">
+                <p class="drink__about">{{ about }}</p>
+                {%- if ingredients %}
+                <div class="drink__group">
+                  <p class="drink__label">{{ t.bar.ingredients }}</p>
+                  <ul class="chips drink__ingredients">{% for n in ingredients %}<li>{{ n }}</li>{% endfor %}</ul>
+                </div>
+                {%- endif %}
+                {%- if taste %}
+                <div class="drink__group">
+                  <p class="drink__label">{{ t.bar.taste }}</p>
+                  <p class="drink__taste">{{ taste | join: " · " }}</p>
+                </div>
+                {%- endif %}
+                <span class="drink__back-hint">↺ {{ t.bar.back }}</span>
+              </div>
+            </div>
+          </div>
+          {%- else %}
+          <img class="photo" src="{{ photo }}" alt="{{ name | escape }}"
                loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
+          {%- endif %}
           <figcaption class="drink__name">{{ name }}</figcaption>
         </figure>
       </li>
