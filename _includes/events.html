@@ -18,9 +18,16 @@
       {%- include event-fields.html e=e -%}
       {%- assign is_next = false -%}{%- if d >= today and next_done != true -%}{%- assign is_next = true -%}{%- assign next_done = true -%}{%- endif %}
       <article class="event reveal{% if is_next %} is-next{% endif %}" data-event data-date="{{ d }}"
-               data-label="{{ e.date | date: '%d' }}. {{ t.events.months[m] }} · {{ ev_title | escape }}"{% if d < today %} hidden{% endif %}>
+               data-label="{% if page.lang == "en" %}{{ t.events.months[m] }} {{ e.date | date: '%-d' }}{% else %}{{ e.date | date: '%d' }}. {{ t.events.months[m] }}{% endif %} · {{ ev_title | escape }}"{% if d < today %} hidden{% endif %}>
         <div class="event__date">
+          {%- if page.lang == "en" %}
+          <span class="event__month event__month--top">{{ t.events.months[m] }}</span>
+          <span class="event__day">{{ e.date | date: "%-d" }}</span>
+          {%- else %}
           <span class="event__day">{{ e.date | date: "%d" }}</span>
+          <span class="event__month">{{ t.events.months[m] }}</span>
+          {%- endif %}
+| date: "%d" }}</span>
           <span class="event__month">{{ t.events.months[m] }}</span>
           <span class="event__year">{{ e.date | date: "%Y" }}</span>
         </div>
@@ -73,7 +80,7 @@
           {%- if has_more %}
           <details class="archive__details">
             <summary class="archive__row">
-              <span class="archive__date">{{ e.date | date: "%d.%m.%Y" }}</span>
+              <span class="archive__date">{% if page.lang == "en" %}{{ e.date | date: "%b %-d, %Y" }}{% else %}{{ e.date | date: "%d.%m.%Y" }}{% endif %}</span>
               <span class="archive__name">{{ ev_title }}</span>
               {%- if ev_loc and ev_loc != "" %}<span class="archive__loc">{{ ev_loc }}</span>{% endif %}
               <span class="archive__toggle" aria-hidden="true"></span>
@@ -96,7 +103,7 @@
           </details>
           {%- else %}
           <div class="archive__row">
-            <span class="archive__date">{{ e.date | date: "%d.%m.%Y" }}</span>
+            <span class="archive__date">{% if page.lang == "en" %}{{ e.date | date: "%b %-d, %Y" }}{% else %}{{ e.date | date: "%d.%m.%Y" }}{% endif %}</span>
             <span class="archive__name">{{ ev_title }}</span>
             {%- if ev_loc and ev_loc != "" %}<span class="archive__loc">{{ ev_loc }}</span>{% endif %}
           </div>

@@ -1,0 +1,16 @@
+{%- comment -%} Short call-out to other non-commercial collectives. Texts: _data/lang/*.yml → collabs {%- endcomment -%}
+<section class="section collabs" id="collabs" data-section>
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">{{ t.collabs.kicker }}</p>
+      <h2 class="section__title">{{ t.collabs.title }}</h2>
+      <p class="section__intro">{{ t.collabs.intro }}</p>
+    </header>
+    <div class="collabs__links reveal">
+      <a class="btn btn--red" href="mailto:{{ site.email }}?subject={{ t.collabs.mail_subject | url_encode | replace: '+', '%20' }}&amp;body={{ t.collabs.mail_body | url_encode | replace: '+', '%20' }}">{% include icon.html name="email" %} {{ t.collabs.email }}</a>
+      {%- if site.social.instagram != "" %}
+      <a class="btn btn--ghost" href="{{ site.social.instagram }}" target="_blank" rel="noopener">{% include icon.html name="instagram" %} Instagram</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>

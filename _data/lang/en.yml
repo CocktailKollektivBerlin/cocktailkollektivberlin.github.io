@@ -13,6 +13,7 @@ nav:
   residents: Residents
   manifesto: Manifesto
   bar: Bar
+  collabs: Collabs
   booking: Booking
   open: Open menu
   close: Close menu
@@ -40,6 +41,10 @@ events:
 residents:
   kicker: The people behind the decks
   title: Residents
+  guests_title: Guest DJs
+  guests_text: Our decks are open – thank you to every guest DJ who has played with us and made our raves more colourful!
+  guests_invite: You DJ and share our values? Get in touch.
+  guests_subject: "Guest DJ"
 
 manifesto:
   title: Manifesto
@@ -53,6 +58,14 @@ bar:
   intro: Between two tracks, we mix – creative craft cocktails with fresh ingredients and thoughtful presentation.
   prev: Previous photo
   next: Next photo
+
+collabs:
+  kicker: Louder together
+  title: Collabs
+  intro: Are you a non-commercial collective too? Let's start events together – free open airs, demo raves, parties.
+  email: Email
+  mail_subject: "Collab request"
+  mail_body: "Hi Cocktail Kollektiv Berlin,\n\nWho we are:\nOur idea:\nWhen / where:\n\nBest regards\n"
 
 booking:
   kicker: Sound and drinks for your event

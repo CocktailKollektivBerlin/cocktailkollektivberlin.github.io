@@ -13,6 +13,7 @@ nav:
   residents: Residents
   manifesto: Manifest
   bar: Bar
+  collabs: Collabs
   booking: Booking
   open: Menü öffnen
   close: Menü schließen
@@ -40,6 +41,10 @@ events:
 residents:
   kicker: Die Menschen hinter den Decks
   title: Residents
+  guests_title: Gast-DJs
+  guests_text: Unsere Decks sind offen – danke an alle Gast-DJs, die mit uns gespielt und unsere Raves bunter gemacht haben!
+  guests_invite: Du legst auf und teilst unsere Werte? Meld dich bei uns.
+  guests_subject: "Gast-DJ"
 
 manifesto:
   title: Manifest
@@ -53,6 +58,14 @@ bar:
   intro: Zwischen zwei Tracks wird gemixt – kreative Craft Cocktails mit frischen Zutaten und liebevoller Gestaltung.
   prev: Vorheriges Foto
   next: Nächstes Foto
+
+collabs:
+  kicker: Gemeinsam lauter
+  title: Collabs
+  intro: Ihr seid auch ein nichtkommerzielles Kollektiv? Lasst uns zusammen Events starten – Free Open Airs, Demo-Raves, Partys.
+  email: E-Mail
+  mail_subject: "Collab-Anfrage"
+  mail_body: "Hallo Cocktail Kollektiv Berlin,\n\nwir sind:\nUnsere Idee:\nWann / wo:\n\nViele Grüße\n"
 
 booking:
   kicker: Sound und Drinks für euer Event

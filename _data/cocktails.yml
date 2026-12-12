@@ -31,9 +31,11 @@
 
 - photo: sour-passion-fruit-spritz-2026-07-19.jpg
   name: Sour Passion Fruit Spritz
+  focus: "89% 50%"
 
 - photo: paloma-2024-09-26.jpg
   name: Paloma
+  focus: "85% 50%"
 
 - photo: gin-tonic-with-color-changing-gin-and-homemade-tonic-2023-08-11.jpg
   name: Gin Tonic mit Farbwechsel-Gin und hausgemachtem Tonic
@@ -42,6 +44,7 @@
 - photo: new-york-sour-with-strawberry-cheese-cake-2023-10-17.jpg
   name: New York Sour mit Erdbeer-Käsekuchen
   name_en: New York Sour with strawberry cheesecake
+  focus: "28% 50%"
 
 - photo: savory-creation-2023-03-25.jpg
   name: Herzhafte Spreewald-Kreation
@@ -50,3 +53,4 @@
 - photo: sours-2023-06-11.jpg
   name: Sours aller Art
   name_en: Sours variety
+  focus: "33% 50%"

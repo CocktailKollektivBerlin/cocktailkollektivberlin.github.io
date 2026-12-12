@@ -7,7 +7,7 @@
 
   <nav class="menu" id="menu" aria-label="Hauptmenü">
     <ul class="menu__list">
-      {%- assign sections = "events,residents,manifesto,bar,booking" | split: "," -%}
+      {%- assign sections = "events,residents,manifesto,bar,collabs,booking" | split: "," -%}
       {%- for s in sections %}
       <li><a class="menu__link" href="{{ home }}#{{ s }}" data-section="{{ s }}"><span class="menu__num">0{{ forloop.index }}</span>{{ t.nav[s] }}</a></li>
       {%- endfor %}

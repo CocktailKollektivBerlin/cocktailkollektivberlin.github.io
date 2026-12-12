@@ -13,6 +13,7 @@ Straße der Pariser Kommune 17
 
 ## Kontakt
 
+Telefon: [+49 1573 9266701](tel:+4915739266701)  
 E-Mail: [{{ site.email }}](mailto:{{ site.email }})
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV

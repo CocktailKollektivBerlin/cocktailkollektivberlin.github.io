@@ -13,8 +13,8 @@ title: Silent Keller Rave
 title_en: Silent Basement Rave
 date: 2026-11-28            # YYYY-MM-DD
 time: "17:00 – 23:59"       # optional
-location: Str. der Pariser Kommune 17  # optional
-location_en: Str. der Pariser Kommune 17  # optional
+location: Str. der Pariser Kommune  # optional
+location_en: Str. der Pariser Kommune  # optional
 maps: "https://maps.app.goo.gl/PEtr5wZ8s9gwJjM97"                    # optional: Google/OSM maps link
 flyer: "2026-11-28.jpg"                   # optional: file in assets/img/events/
 flyer_en: "2026-11-28_en.jpg"                # optional: file in assets/img/events/

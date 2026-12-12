@@ -6,7 +6,22 @@ statement: Affordable dancing, socialising and simply being – indoors and outd
 # Video at the end of the manifesto (leave empty = no video)
 video: /assets/video/manifest.mp4
 video_poster: /assets/img/manifest-video.jpg
-video_caption: 3 Oct 2026 · Save Free Raves
+video_caption: Oct 3, 2026 · Save Free Raves
+# "What can I do?" – expandable below the video. text: optional, Markdown allowed.
+todo_title: What can I do?
+todo:
+  - title: Party
+    text: Berlin's nightlife needs you there! Clubs and festivals need revenue, free open airs need your commitment as a guest or organiser.
+  - title: Demonstrate
+    text: "Come to our demos or register your own: [internetwache-polizei-berlin.de](https://www.internetwache-polizei-berlin.de/) → Versammlung anzeigen (register an assembly)"
+  - title: Write to decision-makers
+    text: |
+      - **District Mayor of Tempelhof-Schöneberg:** Jörn Oltmann, Greens, Rathaus Schöneberg, John-F.-Kennedy-Platz 1, 10825 Berlin. Holds a monthly public consultation hour.
+      - **Governing Mayor of Berlin:** Senatskanzlei, Jüdenstr. 1, 10178 Berlin
+      - **Grün Berlin GmbH:** Ullsteinhaus, 3rd floor, Mariendorfer Damm 1, 12099 Berlin
+  - title: Vote
+  - title: Discuss
+todo_note: … and keep loving electronic music
 ---
 
 ## Legal open spaces and tolerance for free open airs

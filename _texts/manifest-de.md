@@ -7,6 +7,21 @@ statement: Bezahlbares Tanzen, Sozialisieren und Dasein – indoor und outdoor!
 video: /assets/video/manifest.mp4
 video_poster: /assets/img/manifest-video.jpg
 video_caption: 03.10.2026 · Save Free Raves
+# "Was kann ich tun?" – aufklappbar unter dem Video. text: optional, Markdown erlaubt.
+todo_title: Was kann ich tun?
+todo:
+  - title: Feiern
+    text: Das Berliner Nachtleben braucht deine Präsenz! Clubs und Festivals brauchen Umsatz, Free Open Airs dein Engagement als Gast oder Veranstalter.
+  - title: Demonstrieren
+    text: "Komm’ auf unsere Demos oder melde deine eigene an: [internetwache-polizei-berlin.de](https://www.internetwache-polizei-berlin.de/) → Versammlung anzeigen"
+  - title: Entscheidern schreiben
+    text: |
+      - **Bezirksbürgermeister von Tempelhof-Schöneberg:** Jörn Oltmann, B90/Grüne, Rathaus Schöneberg, John-F.-Kennedy-Platz 1, 10825 Berlin. Bietet monatliche Bürgersprechstunde.
+      - **Der Regierende Bürgermeister von Berlin:** Senatskanzlei, Jüdenstr. 1, 10178 Berlin
+      - **Grün Berlin GmbH:** Ullsteinhaus, 3. OG, Mariendorfer Damm 1, 12099 Berlin
+  - title: Wählen
+  - title: Diskutieren
+todo_note: … und Elektro weiterhin lieben
 ---
 
 ## Legale Freiflächen und Toleranz für Free Open Airs

@@ -5,7 +5,8 @@
 #  photo:    file in assets/img/residents/ (portrait photo works best)
 #  focus:    optional – which part of the photo to keep when cropped,
 #            e.g. "50% 30%" (left-right, top-bottom). Default: center.
-#  genres:   list of genres (same in both languages)
+#  genres:   list of genres (same in both languages). Optional tempo after " · ",
+#            e.g. [Tech House · 124–128, Melodic Techno · 120–124]
 #  bio:      1–2 short sentences in German
 #  bio_en:   the same in English
 #  links:    leave a line empty ("") or delete it to hide that icon
@@ -25,7 +26,7 @@
 
 - name: Professor Grey
   photo: professor-grey.jpg
-  genres: [Peak Time Techno 128-140 bpm]
+  genres: [Peak Time Techno · 128–140]
   bio: Professor Grey lehrt die Techno-Jünger das Tanzen!
   bio_en: Professor Grey is teaching the techno fans how to dance!
   links:

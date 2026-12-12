@@ -17,7 +17,7 @@
           <figcaption class="dj__name">{{ dj.name }}</figcaption>
         </figure>
         <div class="dj__info">
-          {%- if dj.genres %}<ul class="chips chips--small">{% for g in dj.genres %}<li>{{ g }}</li>{% endfor %}</ul>{% endif %}
+          {%- if dj.genres %}<ul class="chips chips--small">{% for g in dj.genres %}{% assign gp = g | split: " · " %}<li>{{ gp[0] }}{% if gp[1] %} <span class="chips__bpm">· {{ gp[1] }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
           {%- if bio %}<p class="dj__bio">{{ bio }}</p>{% endif %}
           {%- if dj.links %}{% include social.html links=dj.links who=dj.name %}{% endif %}
         </div>
@@ -28,6 +28,20 @@
       <button class="slider__btn" type="button" data-prev aria-label="{{ t.bar.prev }}">{% include icon.html name="prev" %}</button>
       <span class="slider__count" data-count aria-live="polite"></span>
       <button class="slider__btn" type="button" data-next aria-label="{{ t.bar.next }}">{% include icon.html name="next" %}</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="guests reveal">
+      <p class="guests__title">{{ t.residents.guests_title }}</p>
+      <p class="guests__text">{{ t.residents.guests_text }}</p>
+      <p class="guests__invite">{{ t.residents.guests_invite }}</p>
+      <ul class="social guests__links">
+        <li><a class="social__link" href="mailto:{{ site.email }}?subject={{ t.residents.guests_subject | url_encode | replace: '+', '%20' }}" aria-label="E-Mail" title="E-Mail">{% include icon.html name="email" %}</a></li>
+        {%- if site.social.instagram != "" %}
+        <li><a class="social__link" href="{{ site.social.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">{% include icon.html name="instagram" %}</a></li>
+        {%- endif %}
+      </ul>
     </div>
   </div>
 </section>
