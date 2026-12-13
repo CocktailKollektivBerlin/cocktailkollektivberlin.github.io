@@ -19,6 +19,12 @@
         <span class="lang-switch__item{% if t.code == 'en' %} is-current{% endif %}">EN</span>
         <span class="sr-only">{{ t.switch_label }}</span>
       </a>
+      <div class="fs-switch" role="group" aria-label="{{ t.nav.text_size }}" data-fs-switch>
+        <span class="fs-switch__label" aria-hidden="true">{{ t.nav.text_size_short }}</span>
+        <button type="button" data-fs="m" aria-pressed="true">M</button>
+        <button type="button" data-fs="l" aria-pressed="false">L</button>
+        <button type="button" data-fs="xl" aria-pressed="false">XL</button>
+      </div>
       {% include social.html links=site.social class="social--menu" %}
     </div>
   </nav>

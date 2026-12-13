@@ -17,6 +17,8 @@ nav:
   offering: Angebote
   open: Menü öffnen
   close: Menü schließen
+  text_size: Schriftgröße
+  text_size_short: Schrift
 
 hero:
   kicker: ""

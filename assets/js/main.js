@@ -41,6 +41,19 @@
     });
   }
 
+  /* ---------- Text size switch in the menu (M / L / XL), remembered on this device ---------- */
+  var fsSwitch = document.querySelector("[data-fs-switch]");
+  if (fsSwitch) {
+    var fsButtons = fsSwitch.querySelectorAll("button[data-fs]");
+    var setFs = function (size) {
+      if (size === "m") root.removeAttribute("data-fs"); else root.setAttribute("data-fs", size);
+      fsButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.fs === size ? "true" : "false"); });
+      try { if (size === "m") localStorage.removeItem("ckb-text-size"); else localStorage.setItem("ckb-text-size", size); } catch (e) {}
+    };
+    setFs(root.getAttribute("data-fs") || "m");
+    fsButtons.forEach(function (b) { b.addEventListener("click", function () { setFs(b.dataset.fs); }); });
+  }
+
   /* ---------- Current section → menu highlight + #hash in the URL ---------- */
   var sections = document.querySelectorAll("[data-section]");
   var links = document.querySelectorAll(".menu__link[data-section]");

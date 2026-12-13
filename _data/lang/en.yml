@@ -17,6 +17,8 @@ nav:
   offering: Offering
   open: Open menu
   close: Close menu
+  text_size: Text size
+  text_size_short: Text
 
 hero:
   kicker: ""
