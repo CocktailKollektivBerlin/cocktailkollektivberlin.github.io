@@ -1,0 +1,24 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+  List of all pages for Google and Bing (submit as https://cocktailkollektivberlin.de/sitemap.xml).
+  Builds itself from the site's pages: a new page appears here automatically.
+  The German and English home pages point to each other as language versions.
+{%- endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign pages = site.pages | where_exp: "p", "p.layout != nil" | sort: "url" %}
+{%- for p in pages %}
+  <url>
+    <loc>{{ p.url | absolute_url }}</loc>
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+    {%- if p.layout == "home" %}
+    <xhtml:link rel="alternate" hreflang="de" href="{{ '/' | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}"/>
+    {%- endif %}
+  </url>
+{%- endfor %}
+</urlset>
