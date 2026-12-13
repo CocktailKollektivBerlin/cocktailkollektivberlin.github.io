@@ -28,7 +28,7 @@
 
   <link rel="preload" href="{{ '/assets/fonts/jost.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/cormorant-garamond-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <script>try{var f=localStorage.getItem("ckb-text-size");if(f==="l"||f==="xl")document.documentElement.setAttribute("data-fs",f)}catch(e){}</script>
+  <script>/* text size from the web address (?text=l or ?text=xl); nothing is stored on the device */var f=(location.search.match(/[?&]text=(l|xl)(&|$)/)||[])[1];if(f)document.documentElement.setAttribute("data-fs",f)</script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- if site.madelyn_licensed %}
   <style>

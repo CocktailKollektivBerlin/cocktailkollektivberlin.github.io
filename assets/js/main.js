@@ -41,18 +41,35 @@
     });
   }
 
-  /* ---------- Text size switch in the menu (M / L / XL), remembered on this device ---------- */
+  /* ---------- Text size switch in the menu (M / L / XL) ----------
+     Nothing is stored on the visitor's device: the choice lives only in the web address
+     (?text=l or ?text=xl), so reloads, bookmarks and shared links keep it. Every link to
+     another page of this site gets the same ?text= added, so the choice follows the visitor. */
   var fsSwitch = document.querySelector("[data-fs-switch]");
-  if (fsSwitch) {
-    var fsButtons = fsSwitch.querySelectorAll("button[data-fs]");
-    var setFs = function (size) {
-      if (size === "m") root.removeAttribute("data-fs"); else root.setAttribute("data-fs", size);
-      fsButtons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.fs === size ? "true" : "false"); });
-      try { if (size === "m") localStorage.removeItem("ckb-text-size"); else localStorage.setItem("ckb-text-size", size); } catch (e) {}
-    };
-    setFs(root.getAttribute("data-fs") || "m");
-    fsButtons.forEach(function (b) { b.addEventListener("click", function () { setFs(b.dataset.fs); }); });
-  }
+  var withTextSize = function (href, size) {
+    var u = new URL(href, location.href);
+    if (size === "m") u.searchParams.delete("text"); else u.searchParams.set("text", size);
+    return u.href;
+  };
+  var applyFsToLinks = function (size) {
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var raw = a.getAttribute("href");
+      if (raw.charAt(0) === "#" || !/^https?:$/.test(a.protocol) || a.hostname !== location.hostname) return;
+      a.href = withTextSize(a.href, size);
+    });
+  };
+  var setFs = function (size, updateAddress) {
+    if (size === "m") root.removeAttribute("data-fs"); else root.setAttribute("data-fs", size);
+    if (fsSwitch) fsSwitch.querySelectorAll("button[data-fs]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.fs === size ? "true" : "false");
+    });
+    applyFsToLinks(size);
+    if (updateAddress) history.replaceState(history.state, "", withTextSize(location.href, size));
+  };
+  setFs(root.getAttribute("data-fs") || "m", false);
+  if (fsSwitch) fsSwitch.querySelectorAll("button[data-fs]").forEach(function (b) {
+    b.addEventListener("click", function () { setFs(b.dataset.fs, true); });
+  });
 
   /* ---------- Current section → menu highlight + #hash in the URL ---------- */
   var sections = document.querySelectorAll("[data-section]");
@@ -66,7 +83,7 @@
         var id = entry.target.id;
         links.forEach(function (l) { l.classList.toggle("is-current", l.dataset.section === id); });
         if (userScrolled && location.hash !== "#" + id) {
-          history.replaceState(null, "", id === "home" ? location.pathname : "#" + id);
+          history.replaceState(null, "", id === "home" ? location.pathname + location.search : "#" + id);
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
