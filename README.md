@@ -11,7 +11,7 @@ Built automatically by GitHub from simple text files – **you only ever edit te
 |-----------------------------------------|-----------------------------------------|
 | an event (add, change, remove)          | `_events/` – one file per event         |
 | resident DJs                            | `_data/residents.yml`                   |
-| cocktail photos in Mixology            | `_data/cocktails.yml` + `assets/img/bar/` |
+| cocktail photos in Mixology            | `_data/cocktails.yml` + `assets/img/mixology/` |
 | manifesto text                          | `_texts/manifest-de.md`, `_texts/manifest-en.md` |
 | menu, headings, buttons, small texts    | `_data/lang/de.yml`, `_data/lang/en.yml` |
 | e-mail address, social media & group links (Instagram, Luma, Signal, WhatsApp) | `_config.yml` |
@@ -32,7 +32,7 @@ Everything else (`_includes/`, `_layouts/`, `assets/css`, `assets/js`) is the de
 3. Change the text, then click **Commit changes**.
 4. After about 1–2 minutes the website is updated (progress: tab **Actions**).
 
-Uploading images: open the folder (e.g. `assets/img/bar`), **Add file → Upload files**.
+Uploading images: open the folder (e.g. `assets/img/mixology`), **Add file → Upload files**.
 
 > Indentation matters in `.yml` files: keep the spaces exactly like the examples above/below.
 > If the website stops updating, the **Actions** tab shows a red ✗ with the line that has the problem.
@@ -65,7 +65,7 @@ The placeholders `"#"` still need to be replaced with real links.
 
 ## Mixology photos and descriptions
 
-Upload the photo to `assets/img/bar/`, then add the drink to `_data/cocktails.yml`:
+Upload the photo to `assets/img/mixology/`, then add the drink to `_data/cocktails.yml`:
 
 ```yaml
 - photo: my-new-drink.jpg
@@ -80,7 +80,7 @@ The last four lines are the back of the card: a second after the drink is in vie
 curls up with "Was ist das?", and tapping it turns the card over. Without `about:` the photo
 simply doesn't turn. Keep the text short so it fits on a phone.
 
-A drink can show a short video instead of the photo: put the clip in `assets/video/bar/` and add
+A drink can show a short video instead of the photo: put the clip in `assets/video/mixology/` and add
 `video: my-clip.mp4` to the drink. It plays silently on loop while that drink is in view, and
 `photo:` becomes its still image. Keep clips small (about 576×720, no sound, a few MB) – ask
 Claude to prepare one from an original.

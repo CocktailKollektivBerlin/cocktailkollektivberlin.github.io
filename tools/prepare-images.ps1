@@ -28,9 +28,9 @@ foreach ($r in $residents) {
 [ImageTools]::Resize("$root\Images\Residents\Wolf Ramsen\Wolf Ramsen_2025-05-01_zoomed out.jpg", "$root\$img\hero.jpg", 2000, 72)
 [ImageTools]::Resize("$root\Images\Residents\Professor Grey\Professor Grey_2026-10-03.jpg", "$root\$img\manifesto.jpg", 2000, 70)
 
-# --- Bar / cocktails (resized only, the page crops them) ---
+# --- Mixology / cocktails (resized only, the page crops them) ---
 Get-ChildItem -Recurse "Images\Cocktails" -Include *.jpg | Where-Object { $_.FullName -notmatch 'Do not use' } | ForEach-Object {
   $slug = $_.BaseName.ToLower() -replace '[^a-z0-9]+', '-' -replace '^-|-$', ''
-  [ImageTools]::Resize($_.FullName, "$root\$img\bar\$slug.jpg", 1400, 78)
+  [ImageTools]::Resize($_.FullName, "$root\$img\mixology\$slug.jpg", 1400, 78)
   $slug
 }

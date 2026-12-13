@@ -1,25 +1,25 @@
-{%- comment -%} "Mixology" – photos + descriptions: _data/cocktails.yml, texts: _data/lang/*.yml → bar {%- endcomment -%}
-<section class="section bar" id="mixology" data-section>
+{%- comment -%} "Mixology" – photos + descriptions: _data/cocktails.yml, texts: _data/lang/*.yml → mixology {%- endcomment -%}
+<section class="section mixology" id="mixology" data-section>
   <div class="wrap">
     <header class="section__head reveal">
-      <p class="kicker">{{ t.bar.kicker }}</p>
-      <h2 class="section__title">{{ t.bar.title }}</h2>
-      <p class="section__intro">{{ t.bar.intro }}</p>
+      <p class="kicker">{{ t.mixology.kicker }}</p>
+      <h2 class="section__title">{{ t.mixology.title }}</h2>
+      <p class="section__intro">{{ t.mixology.intro }}</p>
     </header>
   </div>
 
-  <div class="slider slider--bar" data-carousel>
+  <div class="slider slider--mixology" data-carousel>
     <ul class="slider__track" data-track>
       {%- for c in site.data.cocktails %}
       {%- if page.lang == "en" and c.name_en -%}{%- assign name = c.name_en -%}{%- else -%}{%- assign name = c.name -%}{%- endif %}
       {%- if page.lang == "en" and c.about_en -%}{%- assign about = c.about_en -%}{%- else -%}{%- assign about = c.about -%}{%- endif %}
       {%- if page.lang == "en" and c.ingredients_en -%}{%- assign ingredients = c.ingredients_en -%}{%- else -%}{%- assign ingredients = c.ingredients -%}{%- endif %}
       {%- if page.lang == "en" and c.taste_en -%}{%- assign taste = c.taste_en -%}{%- else -%}{%- assign taste = c.taste -%}{%- endif %}
-      {%- assign photo = '/assets/img/bar/' | append: c.photo | relative_url %}
+      {%- assign photo = '/assets/img/mixology/' | append: c.photo | relative_url %}
       {%- capture media -%}
         {%- if c.video -%}
         <video class="photo drink__video" muted loop playsinline preload="none" poster="{{ photo }}" aria-label="{{ name | escape }}"
-               data-src="{{ '/assets/video/bar/' | append: c.video | relative_url }}"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}></video>
+               data-src="{{ '/assets/video/mixology/' | append: c.video | relative_url }}"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}></video>
         {%- else -%}
         <img class="photo" src="{{ photo }}" alt="{{ name | escape }}" loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
         {%- endif -%}
@@ -27,10 +27,10 @@
       <li class="drink" data-slide>
         <figure>
           {%- if about %}
-          <div class="drink__card" data-flip role="button" tabindex="0" aria-pressed="false" aria-label="{{ name | escape }} – {{ t.bar.hint }}">
+          <div class="drink__card" data-flip role="button" tabindex="0" aria-pressed="false" aria-label="{{ name | escape }} – {{ t.mixology.hint }}">
             <div class="drink__face drink__face--front">
               {{ media }}
-              {% include drink-cue.html hint=t.bar.hint %}
+              {% include drink-cue.html hint=t.mixology.hint %}
             </div>
             <div class="drink__face drink__face--back">
               <img class="drink__back-photo" src="{{ photo }}" alt="" loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
@@ -38,17 +38,17 @@
                 <p class="drink__about">{{ about }}</p>
                 {%- if ingredients %}
                 <div class="drink__group">
-                  <p class="drink__label">{{ t.bar.ingredients }}</p>
+                  <p class="drink__label">{{ t.mixology.ingredients }}</p>
                   <ul class="chips drink__ingredients">{% for n in ingredients %}<li>{{ n }}</li>{% endfor %}</ul>
                 </div>
                 {%- endif %}
                 {%- if taste %}
                 <div class="drink__group">
-                  <p class="drink__label">{{ t.bar.taste }}</p>
+                  <p class="drink__label">{{ t.mixology.taste }}</p>
                   <p class="drink__taste">{{ taste | join: " · " }}</p>
                 </div>
                 {%- endif %}
-                <span class="drink__back-hint">↺ {{ t.bar.back }}</span>
+                <span class="drink__back-hint">↺ {{ t.mixology.back }}</span>
               </div>
             </div>
           </div>
@@ -61,9 +61,9 @@
       {%- endfor %}
     </ul>
     <div class="slider__controls">
-      <button class="slider__btn" type="button" data-prev aria-label="{{ t.bar.prev }}">{% include icon.html name="prev" %}</button>
+      <button class="slider__btn" type="button" data-prev aria-label="{{ t.mixology.prev }}">{% include icon.html name="prev" %}</button>
       <span class="slider__count" data-count aria-live="polite"></span>
-      <button class="slider__btn" type="button" data-next aria-label="{{ t.bar.next }}">{% include icon.html name="next" %}</button>
+      <button class="slider__btn" type="button" data-next aria-label="{{ t.mixology.next }}">{% include icon.html name="next" %}</button>
     </div>
   </div>
 </section>

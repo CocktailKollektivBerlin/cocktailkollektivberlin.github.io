@@ -21,5 +21,5 @@ flyer_en: "2025-05-01_vereinigt-euch.jpg"            # optional: file in assets/
 link: "https://www.instagram.com/p/DI9HjEIKmsr/"                    # optional: Instagram post, RA page …
 lineup: [Xemov, DJOX, Wolf Ramsen, Tumblernaut]   # optional
 info: Am ersten Mai wird nicht gearbeitet, sondern getanzt!
-info_en: On May 1, dont work, dance!
+info_en: On May 1, don't work, dance!
 ---

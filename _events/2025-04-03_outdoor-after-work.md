@@ -13,7 +13,7 @@ title: Outdoor After Work
 title_en: Outdoor After Work
 date: 2025-04-03            # YYYY-MM-DD
 time: "18:00 – 22:00"       # optional
-location: Wriezener Part  # optional
+location: Wriezener Park  # optional
 location_en: Wriezener Park  # optional
 maps: "https://maps.app.goo.gl/Tk7hj7RaJDypBRoH9"                    # optional: Google/OSM maps link
 flyer: "2025-04-03_outdoor-after-work.jpg"                   # optional: file in assets/img/events/

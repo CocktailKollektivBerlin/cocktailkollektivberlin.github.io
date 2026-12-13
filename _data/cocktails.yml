@@ -1,11 +1,11 @@
 # ============================================================
 #  MIXOLOGY – photos in the cocktail carousel, shown in this order.
 #
-#  photo:     file in assets/img/bar/
+#  photo:     file in assets/img/mixology/
 #  name:      name in German (cocktail names usually stay the same)
 #  name_en:   optional English name (if different)
 #  focus:     optional – which part of the photo to keep, e.g. "50% 30%"
-#  video:     optional – a short clip in assets/video/bar/ shown instead of the photo
+#  video:     optional – a short clip in assets/video/mixology/ shown instead of the photo
 #             (plays silently on loop while the drink is in view; "photo" is then its still image)
 #
 #  Back of the card (shown when someone taps the photo):
