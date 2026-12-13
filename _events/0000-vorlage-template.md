@@ -21,6 +21,7 @@ flyer: ""                   # optional: file in assets/img/events/
 flyer_en: ""                # optional: file in assets/img/events/
 link: ""                    # optional: Instagram post, RA page …
 lineup: [Professor Grey, Tumblernaut, Wolf Ramsen]   # optional
+lineup_en: []   # optional: only if the English line-up differs (e.g. [secret] instead of [geheim])
 info: Kurzer Text auf Deutsch (optional).
 info_en: Short text in English (optional).
 ---

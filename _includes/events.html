@@ -40,9 +40,9 @@
             {%- else -%}{{ ev_loc }}{%- endif -%}
           </p>
           {%- endif %}
-          {%- if e.lineup and e.lineup.size > 0 %}
+          {%- if ev_lineup and ev_lineup.size > 0 %}
           <p class="event__label">{{ t.events.lineup }}</p>
-          <ul class="chips">{% for a in e.lineup %}<li>{{ a }}</li>{% endfor %}</ul>
+          <ul class="chips">{% for a in ev_lineup %}<li>{{ a }}</li>{% endfor %}</ul>
           {%- endif %}
           {%- if ev_info and ev_info != "" %}<p class="event__info">{{ ev_info }}</p>{% endif %}
           {%- if e.link and e.link != "" %}
@@ -69,13 +69,13 @@
 
     <div class="archive reveal" data-archive{% if past_count == 0 %} hidden{% endif %}>
       <h3 class="archive__title">{{ t.events.archive }}</h3>
-      <ol class="archive__list">
+      <ol class="archive__list" data-archive-list>
         {%- assign past = events | reverse -%}
         {%- for e in past -%}
         {%- assign d = e.date | date: "%Y-%m-%d" -%}
         {%- include event-fields.html e=e -%}
         {%- assign has_more = false -%}
-        {%- if ev_flyer != "" or ev_info != "" or ev_link != "" or e.lineup.size > 0 -%}{%- assign has_more = true -%}{%- endif %}
+        {%- if ev_flyer != "" or ev_info != "" or ev_link != "" or ev_lineup.size > 0 -%}{%- assign has_more = true -%}{%- endif %}
         <li class="archive__item" data-archive-item data-date="{{ d }}"{% if d >= today %} hidden{% endif %}>
           {%- if has_more %}
           <details class="archive__details">
@@ -90,9 +90,9 @@
               <img class="archive__flyer photo" src="{{ '/assets/img/events/' | append: ev_flyer | relative_url }}" alt="Flyer: {{ ev_title | escape }}" loading="lazy" width="1080" height="1350">
               {%- endif %}
               <div class="archive__text">
-                {%- if e.lineup and e.lineup.size > 0 %}
+                {%- if ev_lineup and ev_lineup.size > 0 %}
                 <p class="event__label">{{ t.events.lineup }}</p>
-                <ul class="chips chips--small">{% for a in e.lineup %}<li>{{ a }}</li>{% endfor %}</ul>
+                <ul class="chips chips--small">{% for a in ev_lineup %}<li>{{ a }}</li>{% endfor %}</ul>
                 {%- endif %}
                 {%- if ev_info and ev_info != "" %}<p class="event__info">{{ ev_info }}</p>{% endif %}
                 {%- if e.link and e.link != "" %}
@@ -111,6 +111,11 @@
         </li>
         {%- endfor %}
       </ol>
+      {%- comment -%} Only the 5 most recent past events show at first; main.js moves the rest in here. {%- endcomment %}
+      <details class="archive__older" data-archive-older hidden>
+        <summary class="archive__older-q">{{ t.events.archive_older }}<span class="archive__older-toggle" aria-hidden="true"></span></summary>
+        <ol class="archive__list" data-archive-older-list></ol>
+      </details>
     </div>
   </div>
 </section>

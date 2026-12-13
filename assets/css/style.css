@@ -334,6 +334,19 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 .archive__date { font-family: var(--font-mono); font-size: max(0.896rem, var(--fs-min)); color: var(--grey-500); padding-top: .2rem; }
 .archive__name { font-family: var(--font-head); font-style: italic; font-size: max(1.3rem, var(--fs-min)); line-height: 1.2; }
 .archive__loc { grid-column: 2; font-size: max(0.952rem, var(--fs-min)); color: var(--grey-500); }
+/* "Ältere Events anzeigen": expandable text in the style of "Was kann ich tun?" */
+.archive__older-q {
+  display: inline-flex; align-items: center; gap: .7rem; cursor: pointer; list-style: none;
+  font-family: var(--font-mono); font-size: max(0.806rem, var(--fs-min)); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--grey-400); padding: 1rem 0 .4rem; transition: color .25s;
+}
+.archive__older-q::-webkit-details-marker { display: none; }
+.archive__older-q:hover, .archive__older-q:focus-visible, .archive__older[open] .archive__older-q { color: #fff; }
+.archive__older-toggle { width: .6rem; height: .6rem; position: relative; }
+.archive__older-toggle::before, .archive__older-toggle::after { content: ""; position: absolute; inset: calc(50% - .5px) 0 auto; height: 1px; background: var(--red); transition: transform .3s var(--ease); }
+.archive__older-toggle::after { transform: rotate(90deg); }
+.archive__older[open] .archive__older-toggle::after { transform: rotate(0deg); }
+.archive__older[open] > .archive__list { animation: unfold .4s var(--ease); }
 
 /* ---------- Sliders (residents + bar) ---------- */
 .slider { position: relative; }

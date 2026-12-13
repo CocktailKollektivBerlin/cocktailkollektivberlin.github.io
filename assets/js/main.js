@@ -106,6 +106,18 @@
     item.hidden = item.dataset.date >= today;
     if (!item.hidden) pastCount++;
   });
+  /* Archive: the 5 most recent past events stay visible, older ones go behind "Ältere Events anzeigen" */
+  var archiveList = document.querySelector("[data-archive-list]");
+  var older = document.querySelector("[data-archive-older]");
+  var olderList = document.querySelector("[data-archive-older-list]");
+  if (archiveList && older && olderList) {
+    var shown = 0;
+    document.querySelectorAll("[data-archive-item]").forEach(function (item) {
+      if (!item.hidden) shown++;
+      (shown > 5 && !item.hidden ? olderList : archiveList).appendChild(item);
+    });
+    older.hidden = shown <= 5;
+  }
   var tba = document.querySelector("[data-tba]");
   if (tba) tba.hidden = upcoming.length > 0;
   var archive = document.querySelector("[data-archive]");

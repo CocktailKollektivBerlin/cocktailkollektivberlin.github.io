@@ -37,6 +37,7 @@ events:
   more: More info
   directions: Directions
   archive: Archive
+  archive_older: Show older events
   months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
   weekdays: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
 
