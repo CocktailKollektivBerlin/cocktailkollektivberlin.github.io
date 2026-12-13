@@ -36,6 +36,8 @@ events:
   lineup: Line-up
   more: More info
   directions: Directions
+  photo: Photo
+  video: Video
   archive: Archive
   archive_older: Show older events
   months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]

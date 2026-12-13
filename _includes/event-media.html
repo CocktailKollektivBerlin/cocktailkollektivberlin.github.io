@@ -1,0 +1,26 @@
+{%- comment -%}
+  Flyer, second image and video of one event (all optional).
+  Use after event-fields.html. include.where = "event" (upcoming card) or "archive".
+  Images: assets/img/events/ · Videos: assets/video/events/
+{%- endcomment -%}
+{%- assign media_n = 0 -%}
+{%- if ev_flyer != "" -%}{%- assign media_n = media_n | plus: 1 -%}{%- endif -%}
+{%- if ev_image2 != "" -%}{%- assign media_n = media_n | plus: 1 -%}{%- endif -%}
+{%- if ev_video != "" -%}{%- assign media_n = media_n | plus: 1 -%}{%- endif -%}
+{%- if media_n > 0 %}
+<div class="{{ include.where }}__media{% if media_n > 1 %} {{ include.where }}__media--multi{% endif %}">
+  {%- if ev_flyer != "" %}
+  <img class="{{ include.where }}__flyer photo" src="{{ '/assets/img/events/' | append: ev_flyer | relative_url }}" alt="Flyer: {{ ev_title | escape }}" loading="lazy">
+  {%- endif %}
+  {%- if ev_image2 != "" %}
+  <img class="{{ include.where }}__image photo" src="{{ '/assets/img/events/' | append: ev_image2 | relative_url }}" alt="{{ t.events.photo }}: {{ ev_title | escape }}" loading="lazy">
+  {%- endif %}
+  {%- if ev_video != "" %}
+  {%- comment -%} main.js sets src once the video is on screen, so closed archive entries download nothing. {%- endcomment %}
+  <video class="{{ include.where }}__video" controls playsinline preload="none" data-event-video
+         {%- if ev_video_poster != "" %} poster="{{ '/assets/img/events/' | append: ev_video_poster | relative_url }}"{% endif %}
+         data-src="{{ '/assets/video/events/' | append: ev_video | relative_url }}{% if ev_video_poster == '' %}#t=0.1{% endif %}"
+         aria-label="{{ t.events.video }}: {{ ev_title | escape }}"></video>
+  {%- endif %}
+</div>
+{%- endif -%}

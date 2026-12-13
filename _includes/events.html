@@ -27,8 +27,6 @@
           <span class="event__day">{{ e.date | date: "%d" }}</span>
           <span class="event__month">{{ t.events.months[m] }}</span>
           {%- endif %}
-| date: "%d" }}</span>
-          <span class="event__month">{{ t.events.months[m] }}</span>
           <span class="event__year">{{ e.date | date: "%Y" }}</span>
         </div>
         <div class="event__body">
@@ -49,9 +47,7 @@
           <a class="btn btn--ghost" href="{{ e.link }}" target="_blank" rel="noopener">{{ t.events.more }} {% include icon.html name="arrow" %}</a>
           {%- endif %}
         </div>
-        {%- if ev_flyer and ev_flyer != "" %}
-        <img class="event__flyer photo" src="{{ '/assets/img/events/' | append: ev_flyer | relative_url }}" alt="Flyer: {{ ev_title | escape }}" loading="lazy">
-        {%- endif %}
+        {%- include event-media.html where="event" %}
       </article>
       {%- endfor %}
 
@@ -75,7 +71,7 @@
         {%- assign d = e.date | date: "%Y-%m-%d" -%}
         {%- include event-fields.html e=e -%}
         {%- assign has_more = false -%}
-        {%- if ev_flyer != "" or ev_info != "" or ev_link != "" or ev_lineup.size > 0 -%}{%- assign has_more = true -%}{%- endif %}
+        {%- if ev_flyer != "" or ev_image2 != "" or ev_video != "" or ev_info != "" or ev_link != "" or ev_lineup.size > 0 -%}{%- assign has_more = true -%}{%- endif %}
         <li class="archive__item" data-archive-item data-date="{{ d }}"{% if d >= today %} hidden{% endif %}>
           {%- if has_more %}
           <details class="archive__details">
@@ -86,9 +82,7 @@
               <span class="archive__toggle" aria-hidden="true"></span>
             </summary>
             <div class="archive__more">
-              {%- if ev_flyer and ev_flyer != "" %}
-              <img class="archive__flyer photo" src="{{ '/assets/img/events/' | append: ev_flyer | relative_url }}" alt="Flyer: {{ ev_title | escape }}" loading="lazy" width="1080" height="1350">
-              {%- endif %}
+              {%- include event-media.html where="archive" %}
               <div class="archive__text">
                 {%- if ev_lineup and ev_lineup.size > 0 %}
                 <p class="event__label">{{ t.events.lineup }}</p>

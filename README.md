@@ -47,11 +47,16 @@ Uploading images: open the folder (e.g. `assets/img/mixology`), **Add file → U
 
 - Upcoming events appear under *Termine*, the next one is highlighted in red and shown at the top of the page.
 - After the date has passed it moves to the **archive** automatically. There, visitors tap the
-  entry to open its flyer, line-up, text and link.
-- English versions: `title_en`, `location_en`, `info_en` and `flyer_en` (e.g. a flyer with English
+  entry to open its flyer, images, video, line-up, text and link.
+- English versions: `title_en`, `location_en`, `info_en`, `flyer_en`, `image2_en` and `lineup_en` (e.g. a flyer with English
   text). Leave them out and the German one is shown.
 - If there is no upcoming event, the page shows **"TBA"**.
 - Flyer (optional): upload to `assets/img/events/` and write the file name into `flyer:`.
+- Second image (optional): upload to `assets/img/events/` too and write the file name into `image2:`
+  (`image2_en:` for an English version).
+- Video (optional): upload to `assets/video/events/` and write the file name into `video:`. MP4 works
+  everywhere; keep it short and small (ideally under 10 MB). Optional still image before it plays:
+  `video_poster:` (a file in `assets/img/events/`).
 
 ## Add or change a resident DJ
 

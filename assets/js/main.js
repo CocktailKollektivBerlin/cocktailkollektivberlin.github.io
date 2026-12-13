@@ -323,6 +323,25 @@
   });
 
 
+  /* ---------- Event videos ----------
+     Nothing is downloaded until the video is on screen (e.g. an archive entry
+     has been opened). Then only its first frame loads; it plays on tap. */
+  var eventVideos = document.querySelectorAll("video[data-event-video]");
+  if (eventVideos.length) {
+    var loadPreview = function (v) { v.preload = "metadata"; v.src = v.getAttribute("data-src"); };
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { loadPreview(en.target); vio.unobserve(en.target); }
+        });
+      }, { rootMargin: "200px 0px" });
+      eventVideos.forEach(function (v) { vio.observe(v); });
+    } else {
+      eventVideos.forEach(loadPreview);
+    }
+  }
+
+
   /* ---------- Manifesto video ----------
      Downloads nothing until the page has finished loading AND the visitor is
      close to the video. Then it plays silent in greyscale; a tap turns on
