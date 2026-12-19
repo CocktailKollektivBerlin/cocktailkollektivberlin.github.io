@@ -18,6 +18,11 @@ baseurl: ""
 # Contact address used by all "Book us" / mail buttons
 email: info@cocktailkollektivberlin.de
 
+# Signal link for direct messages (guest DJs, collabs, offering).
+# The Signal GROUP in the menu and footer is set further down under "social".
+# Leave empty ("") to hide the buttons.
+signal_direct: https://signal.me/#eu/EeT35iKqaBxJXOgHj6axM2ZYWVm-NFz9UW-Ntwvcsp_R-8uROkpDsawWizDUvKK_
+
 # Social media of the collective.
 # Leave a line empty ("") to hide that icon.
 social:

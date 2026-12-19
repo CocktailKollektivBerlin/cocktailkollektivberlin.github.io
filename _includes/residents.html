@@ -55,6 +55,9 @@
         {%- if site.social.instagram != "" %}
         <li><a class="social__link" href="{{ site.social.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">{% include icon.html name="instagram" %}</a></li>
         {%- endif %}
+        {%- if site.signal_direct and site.signal_direct != "" %}
+        <li><a class="social__link" href="{{ site.signal_direct }}" target="_blank" rel="noopener" aria-label="Signal" title="Signal">{% include icon.html name="signal" %}</a></li>
+        {%- endif %}
       </ul>
     </div>
   </div>

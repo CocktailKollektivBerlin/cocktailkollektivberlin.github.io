@@ -11,6 +11,9 @@
       {%- if site.social.instagram != "" %}
       <a class="btn btn--ghost" href="{{ site.social.instagram }}" target="_blank" rel="noopener">{% include icon.html name="instagram" %} Instagram</a>
       {%- endif %}
+      {%- if site.signal_direct and site.signal_direct != "" %}
+      <a class="btn btn--ghost" href="{{ site.signal_direct }}" target="_blank" rel="noopener">{% include icon.html name="signal" %} Signal</a>
+      {%- endif %}
     </div>
   </div>
 </section>
