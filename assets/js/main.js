@@ -130,48 +130,75 @@
     var track = carousel.querySelector("[data-track]");
     var slides = Array.prototype.slice.call(carousel.querySelectorAll("[data-slide]"));
     var count = carousel.querySelector("[data-count]");
+    var prev = carousel.querySelector("[data-prev]");
+    var next = carousel.querySelector("[data-next]");
+    var wide = window.matchMedia("(min-width: 64rem)");
     var current = 0;
+    var byButton = false; // true while the arrows decide which slide is active, not the scroll position
     function pad(n) { return String(n).padStart(2, "0"); }
     function setActive(i) {
       current = i;
       slides.forEach(function (s, k) { s.classList.toggle("is-active", k === i); });
       if (count) count.textContent = pad(i + 1) + " / " + pad(slides.length);
+      if (prev) prev.setAttribute("aria-disabled", i === 0 ? "true" : "false");
+      if (next) next.setAttribute("aria-disabled", i === slides.length - 1 ? "true" : "false");
       carousel.dispatchEvent(new CustomEvent("slidechange"));
     }
+    function startOf(slide) { return slide.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft); }
     function go(i) {
       i = Math.max(0, Math.min(slides.length - 1, i));
+      if (i === current) return;
       var slide = slides[i];
-      var left = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
-      if (window.matchMedia("(min-width: 64rem)").matches) left = slide.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft);
+      var left = wide.matches ? startOf(slide) : slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+      // On wide screens several slides fit at once and the track may not be able to scroll
+      // far enough, so the arrows set the active slide themselves, one at a time.
+      byButton = wide.matches;
+      if (byButton) setActive(i);
       track.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
     }
-    var prev = carousel.querySelector("[data-prev]");
-    var next = carousel.querySelector("[data-next]");
     if (prev) prev.addEventListener("click", function () { go(current - 1); });
     if (next) next.addEventListener("click", function () { go(current + 1); });
+
+    // scrolling by hand (trackpad, finger, keyboard): the scroll position decides again
+    track.addEventListener("wheel", function (e) { if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) byButton = false; }, { passive: true });
+    track.addEventListener("touchstart", function () { byButton = false; }, { passive: true });
+    track.addEventListener("keydown", function (e) { if (/^(Arrow|Home|End)/.test(e.key)) byButton = false; });
 
     // which slide is closest to the focus point of the track?
     var ticking = false;
     function measure() {
       ticking = false;
-      var rect = track.getBoundingClientRect();
-      var desktop = window.matchMedia("(min-width: 64rem)").matches;
-      var focusX = desktop ? rect.left + parseFloat(getComputedStyle(track).paddingLeft) + 1 : rect.left + rect.width / 2;
+      var max = track.scrollWidth - track.clientWidth;
+      var last = startOf(slides[slides.length - 1]);
+      // Wide screens: the last slides can't reach the left edge. Over the final stretch the
+      // focus therefore moves on to the right, so every slide gets its turn up to the last one.
+      var bend = wide.matches ? Math.max(0, 2 * max - last) : max;
+      var short = wide.matches && last > 2 * max;
+      track.style.scrollSnapType = short ? "none" : "";
+      if (byButton) return;
+      var pos = track.scrollLeft;
+      if (wide.matches && last > max && pos > bend && max > bend) pos = bend + (pos - bend) * (last - bend) / (max - bend);
       var best = 0, bestDist = Infinity;
       slides.forEach(function (s, k) {
-        var r = s.getBoundingClientRect();
-        var x = desktop ? r.left : r.left + r.width / 2;
-        var dist = Math.abs(x - focusX);
+        var x = wide.matches ? startOf(s) : s.offsetLeft - (track.clientWidth - s.clientWidth) / 2;
+        var dist = Math.abs(x - pos);
         if (dist < bestDist) { bestDist = dist; best = k; }
       });
-      // at the very end of the track, the last slide counts as active
-      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4 && desktop) best = slides.length - 1;
       if (best !== current || !slides[best].classList.contains("is-active")) setActive(best);
     }
     track.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(measure); } }, { passive: true });
     window.addEventListener("resize", measure);
     setActive(0);
     measure();
+  });
+
+  /* ---------- Logos: grey, in colour on hover (CSS) or tap ----------
+     The colour version only loads once the page itself has finished loading. */
+  document.querySelectorAll("[data-logo]").forEach(function (logo) {
+    var color = logo.querySelector("[data-logo-color]");
+    function load() { if (!color.getAttribute("src")) color.src = color.dataset.logoColor; }
+    logo.addEventListener("click", function () { load(); logo.classList.toggle("is-color"); });
+    if (document.readyState === "complete") load(); else window.addEventListener("load", load);
   });
 
   /* ---------- Mixology clips: a drink with a video plays it (silent, looping)

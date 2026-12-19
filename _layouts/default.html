@@ -19,7 +19,14 @@
   <meta property="og:title" content="{{ site.title }}">
   <meta property="og:description" content="{{ desc | strip }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/assets/img/hero.jpg' | absolute_url }}">
+  {%- comment -%} Link preview (WhatsApp, Signal, Instagram …); made with tools/share-image.html {%- endcomment %}
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:image" content="{{ '/assets/img/share-' | append: t.code | append: '.jpg' | absolute_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.title }} – {{ t.hero.tagline }}">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="{% if page.lang == 'en' %}en_GB{% else %}de_DE{% endif %}">
 
   <link rel="icon" href="{{ '/assets/favicon.ico' | relative_url }}" sizes="48x48">
