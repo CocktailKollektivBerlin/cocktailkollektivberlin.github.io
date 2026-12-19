@@ -12,7 +12,7 @@ video_caption: 03.10.2026 · Save Free Raves
 todo_title: Was kann ich tun?
 todo:
   - title: Feiern
-    text: Das Berliner Nachtleben braucht deine Präsenz! Clubs und Festivals brauchen Umsatz, Free Open Airs dein Engagement als Gast oder Veranstalter.
+    text: Das Berliner Nachtleben braucht deine Präsenz! Clubs und Festivals brauchen Umsatz, Free Open Airs dein Engagement als Gast oder Veranstalter [(FOA Konzeptpapier hier)](https://drive.google.com/drive/folders/1W-HrWv7hpsb2XFeSHj6KntnT40gAWI-h).
   - title: Demonstrieren
     text: "Komm’ auf unsere Demos oder melde deine eigene an:<br>[Internetwache-Polizei-Berlin.de](https://www.internetwache-polizei-berlin.de/) → zur Internetwache → Versammlung anzeigen"
   - title: Entscheidern schreiben
@@ -21,7 +21,9 @@ todo:
       - **Der Regierende Bürgermeister von Berlin**<br>Senatskanzlei, Jüdenstr. 1, 10178 Berlin
       - **Grün Berlin GmbH**<br>Ullsteinhaus, 3. OG, Mariendorfer Damm 1, 12099 Berlin
   - title: Wählen
+    text: Steh' für deine Überzeugungen auch an der Wahlurne ein!<br>Im August 2026 hat die Clubcommission demokratische Parteien zu für Clubkultur relevanten Themen befragt. [Hier die Antworten](https://vote.clubkultur.berlin/wahlpruefsteine/). Zu Free Open Airs gibt es solch eine Auswertung noch nicht.
   - title: Diskutieren
+    text: "Sprich mit Freunden, Nachbarn und Kollegen darüber, warum Berlin Freiräume braucht. Hör auch denen zu, die es gern ruhiger mögen. Gute Lösungen finden wir nur gemeinsam!"
 todo_note: … und Elektro weiterhin lieben!
 ---
 

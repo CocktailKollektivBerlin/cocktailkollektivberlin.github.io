@@ -12,7 +12,7 @@ video_caption: Oct 3, 2026 · Save Free Raves
 todo_title: What can I do?
 todo:
   - title: Party
-    text: Berlin's nightlife needs you there! Clubs and festivals need revenue, free open airs need your commitment as a guest or organiser.
+    text: Berlin's nightlife needs you there! Clubs and festivals need revenue, free open airs need your commitment as a guest or organiser [(German FOA concept paper here)](https://drive.google.com/drive/folders/1W-HrWv7hpsb2XFeSHj6KntnT40gAWI-h).
   - title: Demonstrate
     text: "Come to our demos or register your own:<br>[Internetwache-Polizei-Berlin.de](https://www.internetwache-polizei-berlin.de/) → zur Internetwache (to the internet police station) → Versammlung anzeigen (register an assembly)"
   - title: Write to decision-makers
@@ -21,7 +21,9 @@ todo:
       - **Governing Mayor of Berlin**<br>Senatskanzlei, Jüdenstr. 1, 10178 Berlin
       - **Grün Berlin GmbH**<br>Ullsteinhaus, 3rd floor, Mariendorfer Damm 1, 12099 Berlin
   - title: Vote
+    text: Stand up for your beliefs at the ballot box, too!<br>In August 2026, the Club Commission surveyed democratic parties on issues relevant to club culture. [Answers in German only](https://vote.clubkultur.berlin/wahlpruefsteine/). There is not yet a similar analysis available for free open-air events.
   - title: Discuss
+    text: "Talk to friends, neighbours and colleagues about why Berlin needs free spaces. Listen to those who prefer it quieter, too. We'll only find good solutions together!"
 todo_note: … and keep loving electronic music!
 ---
 
