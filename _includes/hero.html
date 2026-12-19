@@ -1,8 +1,8 @@
 <section class="hero" id="home" data-section>
-  <div class="hero__bg" style="background-image:url('{{ '/assets/img/hero.jpg' | relative_url }}')" aria-hidden="true"></div>
+  <div class="hero__bg" aria-hidden="true"></div>
   <div class="hero__inner">
     <span class="logo hero__logo" data-logo>
-      <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Logo: Cocktailglas mit roter Kirsche" width="310" height="325">
+      <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="Logo: Cocktailglas mit roter Kirsche" width="310" height="325" fetchpriority="high">
       <img class="logo__color" data-logo-color="{{ '/assets/img/logo-color.webp' | relative_url }}" alt="" aria-hidden="true">
     </span>
     {%- if t.hero.kicker and t.hero.kicker != "" %}<p class="kicker hero__kicker">{{ t.hero.kicker }}</p>{% endif %}

@@ -10,9 +10,15 @@
     <ul class="slider__track" data-track>
       {%- for dj in site.data.residents %}
       {%- if page.lang == "en" and dj.bio_en -%}{%- assign bio = dj.bio_en -%}{%- else -%}{%- assign bio = dj.bio -%}{%- endif %}
+      {%- comment -%} Uses the small, fast copy in residents/web/ if there is one, otherwise the uploaded photo {%- endcomment %}
+      {%- assign photo_parts = dj.photo | split: "." %}
+      {%- assign photo = "/assets/img/residents/" | append: dj.photo %}
+      {%- assign small = "/assets/img/residents/web/" | append: photo_parts[0] | append: ".webp" %}
+      {%- assign has_small = site.static_files | where: "path", small %}
+      {%- if has_small.size > 0 %}{% assign photo = small %}{% endif %}
       <li class="dj" data-slide>
         <figure class="dj__photo">
-          <img class="photo" src="{{ '/assets/img/residents/' | append: dj.photo | relative_url }}" alt="{{ dj.name }}"
+          <img class="photo" src="{{ photo | relative_url }}" alt="{{ dj.name }}"
                loading="lazy" width="960" height="1200"{% if dj.focus %} style="object-position: {{ dj.focus }}"{% endif %}>
           {%- if dj.video and dj.audio %}
           <video class="photo dj__video" muted loop playsinline preload="none" aria-hidden="true"

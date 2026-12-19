@@ -1,7 +1,7 @@
 {%- assign m = site.texts | where: "lang", page.lang | first -%}
 {%- assign parts = m.content | split: "<h2" -%}
 <section class="section manifesto" id="manifesto" data-section>
-  <div class="manifesto__bg" style="background-image:url('{{ '/assets/img/manifesto.jpg' | relative_url }}')" aria-hidden="true"></div>
+  <div class="manifesto__bg" aria-hidden="true"></div>
   <div class="wrap">
     <header class="section__head reveal">
       <p class="kicker">{{ t.manifesto.title }}</p>

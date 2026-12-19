@@ -19,7 +19,7 @@
   --grey-900: #181818;
   --grey-800: #232323;
   --grey-700: #333;
-  --grey-500: #6b6b6b;
+  --grey-500: #828282; /* small text: not darker, or it gets hard to read */
   --grey-400: #8e8e8e;
   --grey-300: #b4b4b4;
   --white: #f1efeb;
@@ -123,7 +123,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   padding: .85rem 1.3rem;
   font-family: var(--font-mono); font-size: max(0.896rem, var(--fs-min)); letter-spacing: .12em; text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid var(--grey-500);
+  border: 1px solid #6b6b6b;
   border-radius: var(--radius);
   transition: background .3s, border-color .3s, color .3s;
 }
@@ -236,6 +236,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__bg {
   position: absolute; inset: -4% 0 0;
   z-index: -1;
+  background-image: url("../img/hero.webp");
   background-size: cover; background-position: 50% 40%;
   filter: grayscale(1) contrast(1.25) brightness(.55);
   animation: heroZoom 24s var(--ease) both;
@@ -246,6 +247,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     radial-gradient(ellipse at 50% 42%, rgba(10,10,10,.25) 0%, rgba(10,10,10,.75) 65%, var(--black) 100%),
     linear-gradient(to bottom, rgba(10,10,10,.6), transparent 30%, transparent 70%, var(--black));
 }
+/* Upright screens (phones) only see the middle of the photo, so they get a smaller, cropped file */
+@media (max-aspect-ratio: 4/5) { .hero__bg { background-image: url("../img/hero-phone.webp"); } }
 @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
 
 .hero__inner { display: flex; flex-direction: column; align-items: center; max-width: 44rem; }
@@ -512,9 +515,11 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 .manifesto { overflow: hidden; isolation: isolate; }
 .manifesto__bg {
   position: absolute; inset: 0; z-index: -1;
+  background-image: url("../img/manifesto.webp");
   background-size: cover; background-position: 50% 60%;
   filter: grayscale(1) contrast(1.2) brightness(.32);
 }
+@media (max-aspect-ratio: 4/5) { .manifesto__bg { background-image: url("../img/manifesto-phone.webp"); } }
 .manifesto__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--black), rgba(10,10,10,.6) 25%, rgba(10,10,10,.85) 70%, var(--black)); }
 .manifesto__question { font-size: max(clamp(2.6rem, 11vw, 5.5rem), var(--fs-min)); }
 .manifesto__statement {

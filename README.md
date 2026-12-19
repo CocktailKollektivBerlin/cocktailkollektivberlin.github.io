@@ -61,7 +61,8 @@ Uploading images: open the folder (e.g. `assets/img/mixology`), **Add file → U
 ## Add or change a resident DJ
 
 Edit `_data/residents.yml` – copy one block (from `- name:` down to its links) and change it.
-Photo: upload to `assets/img/residents/`. Portrait photos (4:5) look best; if a face is cut off,
+Photo: upload to `assets/img/residents/`. The site uses the small copy in `residents/web/` (same name, `.webp`) if there is one,
+otherwise your upload. When replacing a photo under the same name, delete its old copy in `web/`. Portrait photos (4:5) look best; if a face is cut off,
 add e.g. `focus: "50% 20%"` (left-right, top-bottom).
 
 Social links: `instagram`, `soundcloud`, `mixcloud`, `residentadvisor`, `bandcamp`, `spotify`,
