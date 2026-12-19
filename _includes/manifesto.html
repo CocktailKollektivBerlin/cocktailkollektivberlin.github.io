@@ -50,8 +50,8 @@
     {%- endif %}
 
     {%- if m.todo %}
-    {%- comment -%} Same look as the numbered list above, just without a number. {%- endcomment %}
-    <div class="manifesto__list todo reveal">
+    {%- comment -%} Same look as the numbered list above. Numbers 01–05 in front of the points: class "todo--numbered" (remove it = no numbers). {%- endcomment %}
+    <div class="manifesto__list todo todo--numbered reveal">
       <details class="demand demand__details">
         <summary class="demand__head demand__head--plain">
           <h3>{{ m.todo_title }}</h3>
@@ -59,8 +59,11 @@
         </summary>
         <div class="demand__text demand__text--plain">
           {%- for item in m.todo %}
+          <div class="todo__item">
+          <span class="todo__num" aria-hidden="true">0{{ forloop.index }}</span>
           <h4>{{ item.title }}</h4>
           {%- if item.text %}<div class="todo__text">{{ item.text | markdownify | replace: '<a href="http', '<a target="_blank" rel="noopener" href="http' }}</div>{% endif %}
+          </div>
           {%- endfor %}
           {%- if m.todo_note %}<p class="todo__note">{{ m.todo_note }}</p>{% endif %}
         </div>

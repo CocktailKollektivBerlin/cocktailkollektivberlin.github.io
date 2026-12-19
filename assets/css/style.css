@@ -372,11 +372,11 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 .slider__track::-webkit-scrollbar { display: none; }
 .slider__track > * { scroll-snap-align: center; flex: none; }
 /* The arrows sit left and right on the photos, at half their height */
-.slider { --arrow-x: .6rem; }
+.slider { --arrow-x: .4rem; }
 .slider__btn {
   position: absolute; z-index: 5;
   top: calc(var(--slide-w) * 1.25 / 2); transform: translateY(-50%); /* middle of the 4:5 photos */
-  width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0;
+  width: 3.25rem; height: 3.25rem; display: grid; place-items: center; padding: 0;
   background: rgba(10,10,10,.72); border: 1px solid rgba(241,239,235,.4); border-radius: 50%; color: var(--white); cursor: pointer;
   box-shadow: 0 4px 18px rgba(0,0,0,.45);
   transition: border-color .25s, background .25s, opacity .25s;
@@ -384,14 +384,14 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 }
 .slider__btn[data-prev] { left: var(--arrow-x); }
 .slider__btn[data-next] { right: var(--arrow-x); }
-.slider__btn .icon { width: 1rem; height: 1rem; }
+.slider__btn .icon { width: 1.6rem; height: 1.6rem; }
 .slider__btn[aria-disabled="true"] { opacity: 0; pointer-events: none; }
 .slider__btn:active { background: var(--red); border-color: var(--red); }
 @media (hover: hover) { .slider__btn:hover { background: var(--red); border-color: var(--red); } }
 @media (min-width: 48rem) {
-  .slider { --arrow-x: max(.75rem, calc((100vw - var(--max)) / 2 + var(--gutter) - 4.25rem)); }
-  .slider__btn { width: 3.25rem; height: 3.25rem; }
-  .slider__btn .icon { width: 1.25rem; height: 1.25rem; }
+  .slider { --arrow-x: max(.75rem, calc((100vw - var(--max)) / 2 + var(--gutter) - 5.1rem)); }
+  .slider__btn { width: 4.1rem; height: 4.1rem; }
+  .slider__btn .icon { width: 2rem; height: 2rem; }
 }
 
 /* residents */
@@ -649,11 +649,17 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 .demand__head--plain { grid-template-columns: 1fr 1.5rem; }
 .demand__head--plain .demand__toggle { grid-column: 2; }
 .demand__text--plain { padding-left: 0; }
-.demand__text--plain > h4:first-child { margin-top: 0; }
+.todo__item + .todo__item { margin-top: 1.9rem; } /* space between the points */
+.todo__item h4 { margin: 0 0 .3rem; }
+.todo__text > :last-child { margin-bottom: 0; }
+.todo__num { display: none; }
+.todo--numbered .todo__item { display: grid; grid-template-columns: 2.1rem 1fr; column-gap: .8rem; align-items: baseline; }
+.todo--numbered .todo__num { display: block; font-family: var(--font-mono); font-weight: 700; font-size: max(1.3rem, var(--fs-min)); line-height: 1; color: var(--red); }
+.todo--numbered .todo__text { grid-column: 2; min-width: 0; overflow-wrap: anywhere; }
 .todo__text a { color: var(--grey-300); text-decoration: underline; text-underline-offset: .2em; }
 .todo__text a:hover { color: #fff; }
 .todo__text strong { color: var(--white); font-weight: 500; }
-.todo__note { font-family: var(--font-hand); font-size: max(1.3rem, var(--fs-min)); color: var(--grey-500); margin: 1.4rem 0 0; }
+.todo__note { font-family: var(--font-hand); font-size: max(1.3rem, var(--fs-min)); color: var(--grey-500); margin: 1.9rem 0 0; }
 
 /* ---------- Text size switch (menu): M = as designed, L / XL = larger minimum ---------- */
 /* M's smallest text is .7rem; L lifts every smaller text to 1.5x that, XL to 2x. Bigger text stays as it is. */
