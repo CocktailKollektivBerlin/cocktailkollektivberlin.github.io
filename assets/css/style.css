@@ -371,33 +371,27 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 }
 .slider__track::-webkit-scrollbar { display: none; }
 .slider__track > * { scroll-snap-align: center; flex: none; }
-.slider__controls { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin-top: 1.25rem; }
+/* The arrows sit left and right on the photos, at half their height */
+.slider { --arrow-x: .6rem; }
 .slider__btn {
-  width: 2.75rem; height: 2.75rem; display: grid; place-items: center;
-  background: none; border: 1px solid var(--grey-700); border-radius: 50%; color: var(--white); cursor: pointer;
-  transition: border-color .25s, background .25s;
+  position: absolute; z-index: 5;
+  top: calc(var(--slide-w) * 1.25 / 2); transform: translateY(-50%); /* middle of the 4:5 photos */
+  width: 2.75rem; height: 2.75rem; display: grid; place-items: center; padding: 0;
+  background: rgba(10,10,10,.72); border: 1px solid rgba(241,239,235,.4); border-radius: 50%; color: var(--white); cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0,0,0,.45);
+  transition: border-color .25s, background .25s, opacity .25s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.slider__btn:hover { background: var(--red); border-color: var(--red); }
+.slider__btn[data-prev] { left: var(--arrow-x); }
+.slider__btn[data-next] { right: var(--arrow-x); }
 .slider__btn .icon { width: 1rem; height: 1rem; }
-
-.slider__btn[aria-disabled="true"] { opacity: .3; cursor: default; }
-.slider__btn[aria-disabled="true"]:hover { background: none; border-color: var(--grey-700); }
-/* With a mouse: the arrows sit left and right on the photos, nothing stays below */
-@media (hover: hover) and (pointer: fine) {
-  .slider__btn {
-    position: absolute; z-index: 5;
-    top: calc(var(--slide-w) * 1.25 / 2); transform: translateY(-50%); /* middle of the 4:5 photos */
-    width: 3.25rem; height: 3.25rem;
-    background: rgba(10,10,10,.72); border-color: rgba(241,239,235,.4);
-    box-shadow: 0 4px 18px rgba(0,0,0,.45);
-    transition: border-color .25s, background .25s, opacity .25s;
-  }
-  .slider__controls { margin-top: 0; }
-  .slider__btn .icon { width: 1.25rem; height: 1.25rem; }
-  .slider__btn[data-prev] { left: var(--arrow-x); }
-  .slider__btn[data-next] { right: var(--arrow-x); }
-  .slider__btn[aria-disabled="true"] { opacity: 0; pointer-events: none; }
+.slider__btn[aria-disabled="true"] { opacity: 0; pointer-events: none; }
+.slider__btn:active { background: var(--red); border-color: var(--red); }
+@media (hover: hover) { .slider__btn:hover { background: var(--red); border-color: var(--red); } }
+@media (min-width: 48rem) {
   .slider { --arrow-x: max(.75rem, calc((100vw - var(--max)) / 2 + var(--gutter) - 4.25rem)); }
+  .slider__btn { width: 3.25rem; height: 3.25rem; }
+  .slider__btn .icon { width: 1.25rem; height: 1.25rem; }
 }
 
 /* residents */
