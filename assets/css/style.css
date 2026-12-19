@@ -256,7 +256,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   width: min(56vw, 15rem, 30vh);
   margin-bottom: 1.25rem;
   filter: drop-shadow(0 1.5rem 2.5rem rgba(0,0,0,.6));
-  animation: rise 1.2s var(--ease) both;
+  animation: riseLogo 1.2s var(--ease) both; /* no fade-in: PageSpeed cannot measure the page if the logo starts invisible */
 }
 .hero__kicker { transform: rotate(-3deg); color: var(--white); font-size: max(1.9rem, var(--fs-min)); transform-origin: center; animation: rise 1.2s .15s var(--ease) both; }
 .hero__name {
@@ -274,6 +274,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   animation: rise 1.2s .45s var(--ease) both;
 }
 @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
+@keyframes riseLogo { from { transform: translateY(1.5rem); } to { transform: none; } }
 
 .next-pill {
   display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: .3rem .7rem;
