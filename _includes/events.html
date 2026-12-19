@@ -43,8 +43,16 @@
           <ul class="chips">{% for a in ev_lineup %}<li>{{ a }}</li>{% endfor %}</ul>
           {%- endif %}
           {%- if ev_info and ev_info != "" %}<p class="event__info">{{ ev_info }}</p>{% endif %}
-          {%- if e.link and e.link != "" %}
-          <a class="btn btn--ghost" href="{{ e.link }}" target="_blank" rel="noopener">{{ t.events.more }} {% include icon.html name="arrow" %}</a>
+          {%- if page.lang == "en" -%}{%- assign ev_ics = e.ics_en -%}{%- else -%}{%- assign ev_ics = e.ics_de -%}{%- endif %}
+          {%- if ev_ics or ev_link != "" %}
+          <div class="event__links">
+            {%- if ev_ics %}
+            <a class="btn btn--red" href="{{ ev_ics | relative_url }}" type="text/calendar">{% include icon.html name="calendar" %} {{ t.events.calendar }}</a>
+            {%- endif %}
+            {%- if ev_link != "" %}
+            <a class="btn btn--ghost" href="{{ e.link }}" target="_blank" rel="noopener">{{ t.events.more }} {% include icon.html name="arrow" %}</a>
+            {%- endif %}
+          </div>
           {%- endif %}
         </div>
         {%- include event-media.html where="event" %}
@@ -56,12 +64,27 @@
         <div class="event__body">
           <p class="event__meta">{{ t.events.tba_title }}</p>
           <p class="event__info">{{ t.events.tba_text }}</p>
-          {%- if site.social.instagram != "" %}
-          <a class="btn btn--red" href="{{ site.social.instagram }}" target="_blank" rel="noopener">{% include icon.html name="instagram" %} Instagram</a>
-          {%- endif %}
+          {%- comment -%} Same small icons as in the footer. Links: _config.yml → social {%- endcomment %}
+          <ul class="social event__social">
+            {%- assign tba_links = "instagram:Instagram,luma:Luma,signal:Signal,whatsapp:WhatsApp" | split: "," -%}
+            {%- for l in tba_links -%}
+            {%- assign pair = l | split: ":" -%}{%- assign key = pair[0] -%}{%- assign url = site.social[key] -%}
+            {%- if url and url != "" %}
+            <li><a class="social__link" href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ pair[1] }}" title="{{ pair[1] }}">{% include icon.html name=key %}</a></li>
+            {%- endif -%}
+            {%- endfor %}
+          </ul>
         </div>
       </article>
     </div>
+
+    {%- comment -%} Details of upcoming events for Google (made by _plugins/events.rb, invisible on the page) {%- endcomment %}
+    {%- for e in events -%}
+    {%- if page.lang == "en" -%}{%- assign ev_schema = e.schema_en -%}{%- else -%}{%- assign ev_schema = e.schema_de -%}{%- endif -%}
+    {%- if ev_schema %}
+    <script type="application/ld+json">{{ ev_schema }}</script>
+    {%- endif -%}
+    {%- endfor %}
 
     <div class="archive reveal" data-archive{% if past_count == 0 %} hidden{% endif %}>
       <h3 class="archive__title">{{ t.events.archive }}</h3>

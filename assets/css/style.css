@@ -322,6 +322,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .event__loc small { font-family: var(--font-mono); font-size: max(0.762rem, var(--fs-min)); letter-spacing: .08em; text-transform: uppercase; color: var(--grey-500); margin-left: .3rem; }
 .event__label { font-family: var(--font-mono); font-size: max(0.762rem, var(--fs-min)); text-transform: uppercase; letter-spacing: .15em; color: var(--grey-500); margin-bottom: .4rem; }
 .event__info { color: var(--grey-300); max-width: 34rem; }
+.event__links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.2rem; }
+.event__social { margin: .6rem 0 0 -.72rem; } /* lines the first icon up with the text */
 /* event media: flyer, second image, video (each optional) */
 .event__media { grid-column: 1 / -1; display: grid; gap: .75rem; align-items: start; }
 .event__media > img, .event__media > video { display: block; width: 100%; max-height: 32rem; object-fit: contain; background: var(--black); }
@@ -591,6 +593,12 @@ summary.archive__row:hover .archive__name, summary.archive__row:focus-visible .a
 .legal__body h3 { font-family: var(--font-body); font-weight: 600; font-size: max(1.18rem, var(--fs-min)); margin: 1.4rem 0 .4rem; }
 .legal__body p, .legal__body li { color: var(--grey-300); }
 .legal__body ul { list-style: disc; padding-left: 1.2rem; margin-bottom: 1em; }
+
+/* ---------- Page not found (404.html) ---------- */
+.notfound { padding: calc(var(--topbar) + 2rem) 0 5rem; text-align: center; color: var(--grey-300); }
+.notfound__logo { width: min(44vw, 12rem); margin: 0 auto 1.5rem; }
+.notfound__title { font-family: var(--font-head); font-style: italic; font-weight: 500; font-size: max(clamp(2.8rem, 12vw, 4.5rem), var(--fs-min)); color: var(--white); margin-bottom: 1rem; }
+.notfound__links { justify-content: center; }
 
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(1.75rem); transition: opacity 1s var(--ease), transform 1s var(--ease); }

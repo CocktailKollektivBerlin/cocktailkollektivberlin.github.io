@@ -8,7 +8,11 @@
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ desc | strip }}">
   <meta name="theme-color" content="#0a0a0a">
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- endif %}
   {%- if page.layout == "home" %}
   <link rel="alternate" hreflang="de" href="{{ '/' | absolute_url }}">
   <link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">

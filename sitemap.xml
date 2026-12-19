@@ -9,7 +9,7 @@ permalink: /sitemap.xml
   The German and English home pages point to each other as language versions.
 {%- endcomment %}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-{%- assign pages = site.pages | where_exp: "p", "p.layout != nil" | sort: "url" %}
+{%- assign pages = site.pages | where_exp: "p", "p.layout != nil" | where_exp: "p", "p.noindex != true" | sort: "url" %}
 {%- for p in pages %}
   <url>
     <loc>{{ p.url | absolute_url }}</loc>

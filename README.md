@@ -50,7 +50,10 @@ Uploading images: open the folder (e.g. `assets/img/mixology`), **Add file → U
   entry to open its flyer, images, video, line-up, text and link.
 - English versions: `title_en`, `location_en`, `info_en`, `flyer_en`, `image2_en` and `lineup_en` (e.g. a flyer with English
   text). Leave them out and the German one is shown.
-- If there is no upcoming event, the page shows **"TBA"**.
+- If there is no upcoming event, the page shows **"TBA"** with icons linking to Instagram, Luma, Signal and WhatsApp.
+- Upcoming events get an **"Add to calendar"** button, and their details are handed to Google. Both are made
+  automatically from `date`, `time`, `location`, `info` and `lineup` (by `_plugins/events.rb`). Write the time like
+  `"14:00 – 22:00"`; an end time after midnight (`"22:00 – 04:00"`) counts as the next day.
 - Flyer (optional): upload to `assets/img/events/` and write the file name into `flyer:`.
 - Second image (optional): upload to `assets/img/events/` too and write the file name into `image2:`
   (`image2_en:` for an English version).

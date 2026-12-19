@@ -1,0 +1,25 @@
+---
+# Shown by GitHub Pages when a web address doesn't exist (e.g. a mistyped link).
+# One page for both languages, because GitHub allows only one.
+layout: default
+title: Seite nicht gefunden
+lang: de
+permalink: /404.html
+noindex: true
+---
+<section class="notfound">
+  <div class="wrap">
+    <span class="logo notfound__logo" data-logo>
+      <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="Logo: Cocktailglas mit roter Kirsche" width="310" height="325">
+      <img class="logo__color" data-logo-color="{{ '/assets/img/logo-color.webp' | relative_url }}" alt="" aria-hidden="true">
+    </span>
+    <p class="kicker">404</p>
+    <h1 class="notfound__title">Verlaufen?</h1>
+    <p>Diese Seite gibt es nicht (mehr). Zur Musik und zu den Drinks geht’s hier entlang:</p>
+    <p lang="en">This page doesn’t exist (anymore). The music and the drinks are this way:</p>
+    <div class="collabs__links notfound__links">
+      <a class="btn btn--red" href="{{ '/' | relative_url }}">Zur Startseite</a>
+      <a class="btn btn--ghost" href="{{ '/en/' | relative_url }}" hreflang="en" lang="en">Go to homepage</a>
+    </div>
+  </div>
+</section>
