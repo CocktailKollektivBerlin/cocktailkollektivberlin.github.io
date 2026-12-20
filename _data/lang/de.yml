@@ -7,6 +7,8 @@ code: de
 other_lang: en
 other_lang_url: /en/
 switch_label: English
+logo_alt: "Logo: Cocktailglas mit roter Kirsche"
+logo_alt_color: "Logo in Farbe: Cocktailglas mit roter Kirsche"
 
 nav:
   events: Termine
@@ -88,6 +90,7 @@ booking:
   mail_body: "Hallo Cocktail Kollektiv Berlin,\n\nwir interessieren uns für (bitte ankreuzen):\n[ ] DJs + Cocktails\n[ ] DJs\n[ ] Cocktails\n\nDatum:\nOrt / Venue:\nAnzahl Gäste:\nArt der Veranstaltung:\n\nViele Grüße\n"
 
 footer:
+  home: Zur Startseite
   claim: Nicht-kommerziell. Mit Liebe in Berlin gemixt.
   impressum: Impressum
   privacy: Datenschutz

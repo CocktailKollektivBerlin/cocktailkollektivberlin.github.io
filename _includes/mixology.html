@@ -33,7 +33,7 @@
               {% include drink-cue.html hint=t.mixology.hint %}
             </div>
             <div class="drink__face drink__face--back">
-              <img class="drink__back-photo" src="{{ photo }}" alt="" loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
+              <img class="drink__back-photo" src="{{ photo }}" alt="{{ name | escape }}" aria-hidden="true" loading="lazy"{% if c.focus %} style="object-position: {{ c.focus }}"{% endif %}>
               <div class="drink__back-body">
                 <p class="drink__about">{{ about }}</p>
                 {%- if ingredients %}

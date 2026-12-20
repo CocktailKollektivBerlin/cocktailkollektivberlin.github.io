@@ -1,10 +1,11 @@
 {%- assign t = site.data.lang[page.lang] | default: site.data.lang.de -%}
 <footer class="footer">
   <div class="wrap footer__inner">
-    <span class="logo footer__logo" data-logo>
-      <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="" width="124" height="130" loading="lazy">
-      <img class="logo__color" data-logo-color="{{ '/assets/img/logo-color.webp' | relative_url }}" alt="" aria-hidden="true">
-    </span>
+    {%- if page.lang == "en" -%}{%- assign home = "/en/" -%}{%- else -%}{%- assign home = "/" -%}{%- endif %}
+    <a class="logo footer__logo" href="{{ home | relative_url }}#home" aria-label="{{ t.footer.home }}" title="{{ t.footer.home }}" data-logo>
+      <img src="{{ '/assets/img/logo.webp' | relative_url }}" alt="{{ t.logo_alt }}" width="124" height="130" loading="lazy">
+      <img class="logo__color" data-logo-color="{{ '/assets/img/logo-color.webp' | relative_url }}" alt="{{ t.logo_alt_color }}" aria-hidden="true">
+    </a>
     <p class="footer__name name-font">Cocktail Kollektiv Berlin</p>
     <p class="footer__claim">{{ t.footer.claim }}</p>
     {% include social.html links=site.social class="social--footer" %}

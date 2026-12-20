@@ -7,6 +7,8 @@ code: en
 other_lang: de
 other_lang_url: /
 switch_label: Deutsch
+logo_alt: "Logo: cocktail glass with a red cherry"
+logo_alt_color: "Logo in colour: cocktail glass with a red cherry"
 
 nav:
   events: Events
@@ -88,6 +90,7 @@ booking:
   mail_body: "Hi Cocktail Kollektiv Berlin,\n\nWe're interested in (please tick):\n[ ] DJs + cocktails\n[ ] DJs\n[ ] Cocktails\n\nDate:\nPlace / venue:\nNumber of guests:\nType of event:\n\nBest regards\n"
 
 footer:
+  home: Back to homepage
   claim: Non-commercial. Mixed with love in Berlin.
   impressum: Imprint
   privacy: Privacy
