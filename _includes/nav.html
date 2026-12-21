@@ -7,13 +7,13 @@
 
   <nav class="menu" id="menu" aria-label="Hauptmenü">
     <ul class="menu__list">
-      {%- assign sections = "events,residents,manifesto,mixology,collabs,offering" | split: "," -%}
+      {%- assign sections = "events,residents,manifesto,mixology,collabs,offering,resources" | split: "," -%}
       {%- for s in sections %}
-      <li><a class="menu__link" href="{{ home }}#{{ s }}" data-section="{{ s }}"><span class="menu__num">0{{ forloop.index }}</span>{{ t.nav[s] }}</a></li>
+      <li><a class="menu__link{% if s == "resources" and page.layout == "guide" %} is-current{% endif %}" href="{{ home }}#{{ s }}" data-section="{{ s }}"><span class="menu__num">0{{ forloop.index }}</span>{{ t.nav[s] }}</a></li>
       {%- endfor %}
     </ul>
     <div class="menu__foot">
-      <a class="lang-switch" href="{{ t.other_lang_url | relative_url }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}" data-lang-switch>
+      <a class="lang-switch" href="{{ page.alt_url | default: t.other_lang_url | relative_url }}" hreflang="{{ t.other_lang }}" lang="{{ t.other_lang }}" data-lang-switch>
         <span class="lang-switch__item{% if t.code == 'de' %} is-current{% endif %}">DE</span>
         <span class="lang-switch__sep">/</span>
         <span class="lang-switch__item{% if t.code == 'en' %} is-current{% endif %}">EN</span>

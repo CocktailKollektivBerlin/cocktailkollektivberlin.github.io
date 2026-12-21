@@ -1,11 +1,13 @@
 {%- assign t = site.data.lang[page.lang] | default: site.data.lang.de -%}
 {%- if page.lang == "en" -%}{%- assign desc = site.description_en -%}{%- else -%}{%- assign desc = site.description -%}{%- endif -%}
+{%- if page.description -%}{%- assign desc = page.description -%}{%- endif -%}
+{%- assign og_title = page.seo_title | default: page.title | default: site.title -%}
 <!doctype html>
 <html lang="{{ t.code }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <title>{% if page.seo_title %}{{ page.seo_title }}{% else %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ desc | strip }}">
   <meta name="theme-color" content="#0a0a0a">
   {%- if page.noindex %}
@@ -17,19 +19,26 @@
   <link rel="alternate" hreflang="de" href="{{ '/' | absolute_url }}">
   <link rel="alternate" hreflang="en" href="{{ '/en/' | absolute_url }}">
   <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {%- elsif page.alt_url %}
+  <link rel="alternate" hreflang="{{ t.code }}" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="{{ t.other_lang }}" href="{{ page.alt_url | absolute_url }}">
   {%- endif %}
 
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:type" content="{% if page.layout == 'guide' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ og_title | escape }}">
   <meta property="og:description" content="{{ desc | strip }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   {%- comment -%} Link preview (WhatsApp, Signal, Instagram …); made with tools/share-image.html {%- endcomment %}
   <meta property="og:site_name" content="{{ site.title }}">
+  {%- if page.share_image %}
+  <meta property="og:image" content="{{ page.share_image | absolute_url }}">
+  {%- else %}
   <meta property="og:image" content="{{ '/assets/img/share-' | append: t.code | append: '.jpg' | absolute_url }}">
+  {%- endif %}
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{{ site.title }} – {{ t.hero.tagline }}">
+  <meta property="og:image:alt" content="{% if page.image_alt %}{{ page.image_alt | escape }}{% else %}{{ site.title }} – {{ t.hero.tagline }}{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="{% if page.lang == 'en' %}en_GB{% else %}de_DE{% endif %}">
 

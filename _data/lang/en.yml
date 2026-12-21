@@ -17,6 +17,7 @@ nav:
   mixology: Mixology
   collabs: Collabs
   offering: Offering
+  resources: DJ Resources
   open: Open menu
   close: Close menu
   text_size: Text size
@@ -88,6 +89,15 @@ booking:
   email: Email
   mail_subject: "Enquiry"
   mail_body: "Hi Cocktail Kollektiv Berlin,\n\nWe're interested in (please tick):\n[ ] DJs + cocktails\n[ ] DJs\n[ ] Cocktails\n\nDate:\nPlace / venue:\nNumber of guests:\nType of event:\n\nBest regards\n"
+
+resources:
+  title: DJ Resources
+  kicker: Tested on our own decks
+  intro: Guides and downloads we use ourselves. Free, no sign-up.
+  url: /en/#resources
+  read: Read the guide
+  updated: Updated
+  shot_todo: Screenshot to follow
 
 footer:
   home: Back to homepage

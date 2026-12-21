@@ -1,0 +1,9 @@
+@file,1,DDJ-FLX4
+ActivePartBass,,DdjSxPad,,9736,9936,,,,9736,9936,,,,Stem Bass set to Sampler Pad 7 (Deck 1)
+ActivePartDrums,,DdjSxPad,,9737,9937,,,,9737,9937,,,,Stem Drums set to Sampler Pad 8 (Deck 1)
+ActivePartInst,,DdjSxPad,,9735,9935,,,,9735,9935,,,,Stem Instruments set to Sampler Pad 6 (Deck 1)
+ActivePartVocal,,DdjSxPad,,9734,9934,,,,9734,9934,,,,Stem Vocal set to Sampler Pad 5 (Deck 1)
+FXPartSelectBassOn,,DdjSxPad,9732,,,,,9732,,,,,,Stem FX Bass to Deck 1 Sampler Pad 3 (both channels)
+FXPartSelectDrumsOn,,DdjSxPad,9733,,,,,9733,,,,,,Stem FX Drums to Deck 1 Sampler Pad 4 (both channels)
+FXPartSelectInstOn,,DdjSxPad,9731,,,,,9731,,,,,,Stem FX Inst to Deck 1 Sampler Pad 2 (both channels)
+FXPartSelectVocalOn,,DdjSxPad,9730,,,,,9730,,,,,,Stem FX Vocal to Deck 1 Sampler Pad 1 (both channels)

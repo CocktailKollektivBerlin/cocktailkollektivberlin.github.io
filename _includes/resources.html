@@ -1,0 +1,31 @@
+{%- comment -%} "Ressourcen für DJs / DJ Resources": one card per guide. Guides: _guides/, texts: _data/lang/*.yml → resources {%- endcomment -%}
+<section class="section resources" id="resources" data-section>
+  <div class="wrap">
+    <header class="section__head reveal">
+      <p class="kicker">{{ t.resources.kicker }}</p>
+      <h2 class="section__title">{{ t.resources.title }}</h2>
+      <p class="section__intro">{{ t.resources.intro }}</p>
+    </header>
+    {%- assign guides = site.guides | where: "lang", page.lang | sort: "updated" | reverse %}
+    <ul class="dj-cards">
+      {%- for g in guides %}
+      <li class="reveal">
+        <a class="dj-card" href="{{ g.url | relative_url }}">
+          <span class="dj-card__media">
+            <img src="{{ g.card_image | relative_url }}" alt="{{ g.image_alt | escape }}" width="800" height="458" loading="lazy" decoding="async">
+          </span>
+          <span class="dj-card__body">
+            <span class="dj-card__stems" aria-hidden="true"><span class="stem stem--vocal">Vocal</span><span class="stem stem--inst">Inst</span><span class="stem stem--bass">Bass</span><span class="stem stem--drums">Drums</span></span>
+            <span class="dj-card__name">{{ g.title }}</span>
+            <span class="dj-card__lead">{{ g.lead }}</span>
+            {%- if g.card_tags %}
+            <span class="dj-card__tags">{% for tag in g.card_tags %}<span>{{ tag }}</span>{% endfor %}</span>
+            {%- endif %}
+            <span class="dj-card__more">{{ t.resources.read }} {% include icon.html name="arrow" %}</span>
+          </span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

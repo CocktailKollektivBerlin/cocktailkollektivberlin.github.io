@@ -17,6 +17,7 @@ nav:
   mixology: Mixology
   collabs: Collabs
   offering: Angebote
+  resources: Ressourcen für DJs
   open: Menü öffnen
   close: Menü schließen
   text_size: Schriftgröße
@@ -88,6 +89,15 @@ booking:
   email: E-Mail
   mail_subject: "Anfrage"
   mail_body: "Hallo Cocktail Kollektiv Berlin,\n\nwir interessieren uns für (bitte ankreuzen):\n[ ] DJs + Cocktails\n[ ] DJs\n[ ] Cocktails\n\nDatum:\nOrt / Venue:\nAnzahl Gäste:\nArt der Veranstaltung:\n\nViele Grüße\n"
+
+resources:
+  title: Ressourcen für DJs
+  kicker: Aus der Praxis, für eure Decks
+  intro: Anleitungen und Downloads, die wir selbst benutzen. Kostenlos, ohne Anmeldung.
+  url: /#resources
+  read: Zur Anleitung
+  updated: Aktualisiert
+  shot_todo: Screenshot folgt
 
 footer:
   home: Zur Startseite

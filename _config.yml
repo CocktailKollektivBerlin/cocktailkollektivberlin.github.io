@@ -54,8 +54,11 @@ collections:
     output: false
   texts:
     output: false
+  guides:          # DJ Resources: one page per guide and language
+    output: true
 
 exclude:
+  - source-files/
   - Images/
   - source-mages/
   - source-images/

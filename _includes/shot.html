@@ -1,0 +1,10 @@
+{%- comment -%} Screenshot in a guide. Without src it shows a placeholder: {% include shot.html src="/assets/img/guides/x.webp" w=1200 h=700 alt="..." caption="..." %} {%- endcomment -%}
+{%- assign t = site.data.lang[page.lang] -%}
+<figure class="shot">
+{%- if include.src -%}
+<img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}" width="{{ include.w }}" height="{{ include.h }}" loading="lazy">
+{%- else -%}
+<div class="shot__todo"><strong>{{ t.resources.shot_todo }}</strong><span>{{ include.alt }}</span></div>
+{%- endif -%}
+{%- if include.caption -%}<figcaption>{{ include.caption }}</figcaption>{%- endif -%}
+</figure>

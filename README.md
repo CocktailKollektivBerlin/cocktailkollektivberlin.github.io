@@ -16,6 +16,7 @@ Built automatically by GitHub from simple text files – **you only ever edit te
 | menu, headings, buttons, small texts    | `_data/lang/de.yml`, `_data/lang/en.yml` |
 | e-mail address, social media & group links (Instagram, Luma, Signal, WhatsApp) | `_config.yml` |
 | manifesto video                         | `assets/video/` + top of `_texts/manifest-*.md` |
+| DJ Resources (guides)                   | `_guides/` – one file per guide and language |
 | Impressum / Datenschutz                 | `impressum.md`, `datenschutz.md`        |
 
 Everything else (`_includes/`, `_layouts/`, `assets/css`, `assets/js`) is the design – no need to touch it.
@@ -111,6 +112,16 @@ should be under ~10 MB (GitHub refuses files over 100 MB). Shrink it with e.g. H
 preset "Fast 720p30", then lower the quality slider) or ask whoever maintains the site.
 Replace `assets/video/manifest.mp4` and the still image `assets/img/manifest-video.jpg`
 (shown before the video starts).
+
+## DJ Resources (guides)
+
+Each guide is two text files in `_guides/`, German (`-de.md`) and English (`-en.md`). The overview pages list
+them automatically. The top lines hold the title, the text for search engines (`seo_title:`, `description:`) and
+`alt_url:`, the address of the other language version. After changing a guide, set `updated:` to the current date.
+
+Pictures go in `assets/img/guides/`, files to download in `assets/downloads/`. A screenshot is one line:
+`{% include shot.html src="/assets/img/guides/name.webp" w=1200 h=700 alt="What it shows" %}`.
+Without `src` a "Screenshot to follow" box is shown.
 
 ## Photo sizes
 
